@@ -1,0 +1,8 @@
+{
+  "id": "CIR-04-C001",
+  "statement": "Under explicit trust assumptions, can a verifier check the binding of intent, state, decision, execution and observation independently of the executor?",
+  "status": "proposed",
+  "evidence_refs": [],
+  "review_refs": [],
+  "falsification_criteria": "Define threat model, trust boundaries, offline verification and negative cases; distinguish integrity from truth."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "CIR-04",
+  "title": "Verifiable Semantic State Transitions",
+  "schema_version": "0.1.0",
+  "stage": "proposal",
+  "source_organization": "CentralInfraCore",
+  "prior_art_search_seeds": [
+    "in-toto",
+    "proof-carrying authorization",
+    "attestations"
+  ],
+  "methodology": "Define threat model, trust boundaries, offline verification and negative cases; distinguish integrity from truth."
+}
