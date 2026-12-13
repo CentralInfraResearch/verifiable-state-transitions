@@ -1,0 +1,21 @@
+// Package cabinet characterization test, copied to the pinned Relay checkout by CI.
+package cabinet
+
+import "testing"
+
+// This is a function-level encoding characterization. It does not assert that
+// the two values are accepted by any higher-level ProofTrace contract.
+func TestCIR04NULTupleSerializationCharacterization(t *testing.T) {
+	first := ComputeChainHashV1("flow\x00step", "source", nil)
+	second := ComputeChainHashV1("step", "source\x00flow", nil)
+	if first != second {
+		t.Fatalf("expected the distinct field tuples to serialize to the same NUL-delimited input; got %s and %s", first, second)
+	}
+
+	// Positive control: an ordinary field change still affects the chain hash.
+	control := ComputeChainHashV1("flow-step", "source", nil)
+	if first == control {
+		t.Fatal("ordinary workflow change did not alter the chain hash")
+	}
+	t.Logf("observed equal chain hashes for distinct tuples: %s", first)
+}
