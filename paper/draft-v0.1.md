@@ -104,4 +104,4 @@ The controls ran in [CIR-04 pinned-source CI run 49168934482](https://github.com
 
 These observations establish behavior of the pinned functions, not a vulnerability. We did not demonstrate accepted-object reachability for the NUL tuple, downstream version confusion, or a contract violation caused by empty/marker aliasing. Accordingly, the security consequences of all three hypotheses remain open, CIR-04-C001 remains proposed, and no security assurance or claim promotion follows from these tests.
 
-Evidence details and exact reproduction controls: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/06155b0c35e02fe2080747a9cad85427d4bb3179/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
+Evidence details and exact reproduction controls: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
