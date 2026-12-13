@@ -43,3 +43,25 @@ At public CIC-Relay commit [42c1b2b, proof_trace.go](https://github.com/CentralI
 [in-toto](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias) is a published software supply-chain framework for recording and verifying steps and materials across a workflow. It is close prior art for actor/step provenance and verification. The comparison should identify which bindings CIC's ProofTrace adds or omits, and compare the verifier's conclusions under an explicit threat model. A matching digest or valid signature is an integrity/provenance statement under key assumptions; it is not a proof of the truth of an observation or the legitimacy of the policy that authorized an action.
 
 The bibliography and threat-model comparison are preliminary. No attack evaluation or security claim is made in this addendum.
+
+
+## v0.3 — Implementation-level mechanism analysis
+
+### Two commitments with different scopes
+
+At pinned CIC-Relay revision `42c1b2b510028ccc1e286071ff584c0ae639fa75`, the build manifest commits to six ordered categories: source, build environment, declared inputs, artifact, validation, and audit. Each category is a Merkle subtree; named leaves preserve field boundaries, and a final root is signed outside the tree to avoid a circular signature dependency. The [manifest implementation](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go) also defines null-marker handling for absent fields and canonical WASM artifact hashing.
+
+The execution ProofTrace uses a separate chain construction. In `ComputeChainHashV1`, a version prefix and NUL separators domain-separate the source digest, workflow ID, and ordered step tuples `(name, module, inputHash, outputHash)`. A caller injects the timestamp; it is not part of this chain hash. The [ProofTrace source](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go) further shows an actuation record carrying request/response digests rather than body contents, with a Rust-side record hash available as a separate anchor.
+
+These structures bind bytes and declared provenance under explicit hash and key assumptions. They do not independently establish that a source reference is authentic, that an observed output is true, that an executor was uncompromised, or that the governing policy authorized the action. A signature authenticates a statement relative to its key and trust chain; it does not make the statement's semantic content true.
+
+### Verification boundary and threat-model questions
+
+The implementation suggests a layered verification argument:
+
+1. **Content integrity:** recompute canonical digests and Merkle roots from the supplied manifest.
+2. **Execution linkage:** verify that the ordered trace chain starts from the declared source/workflow context and links each step's input and output digests.
+3. **Signer trust:** validate the external signature against an independently supplied trust root.
+4. **Semantic truth and authorization:** require evidence outside the hash chain, including trustworthy observation and policy decision records.
+
+The first three layers can be tested with byte mutation, field substitution, step reordering, wrong source/workflow anchors, malformed encodings, and invalid signer chains. The fourth needs a threat model and independent evidence; a passing digest test cannot stand in for it. Current source inspection establishes implementation structure, while the research claim still needs adversarial evaluation and an explicit account of key custody, replay, incomplete traces, and untrusted observation sources. CIR-04-C001 remains proposed.
