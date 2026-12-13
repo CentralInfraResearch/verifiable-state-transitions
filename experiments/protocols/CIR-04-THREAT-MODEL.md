@@ -1,6 +1,3 @@
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
-Failed to create stream fd: Operation not permitted
 # CIR-04 — Threat Model and Claim–Evidence Matrix
 
 **Version:** 0.1-draft  
