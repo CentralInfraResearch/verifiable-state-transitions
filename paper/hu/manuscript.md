@@ -1,0 +1,133 @@
+# Verifikálható szemantikai állapotátmenetek: állítások, bizalmi határok és rögzített forrás karakterizációja
+
+**CIR-04 · Munkakézirat v0.7 · 2026-12-13**  
+**Kutatási állítás:** CIR-04-C001 — proposed  
+**Biztonsági hatás:** nincs megállapítva  
+**Review-státusz:** draft; szakmai lektorálás még nem történt
+
+## Absztrakt
+
+A tanulmány azt vizsgálja, hogy explicit bizalmi feltételek mellett egy verifikátor képes-e a szándék, állapot, döntés, végrehajtás és megfigyelés közötti kötéseket a végrehajtótól függetlenül ellenőrizni. Elkülöníti az artifact integritását, a végrehajtási láncolatot, az aláíró hitelességét, a jogosultságot, a végrehajtás igazságát és a megfigyelés igazságát. Egy digest vagy aláírás a megadott feltételek mellett igazolhatja a vállalt értékek konzisztenciáját, de önmagában nem bizonyítja, hogy a megfigyelés pontos vagy a művelet jogosult volt.
+
+A kézirat a CIC-Relay rögzített, 42c1b2b510028ccc1e286071ff584c0ae639fa75 revíziójának adatstruktúráit ismerteti, és három végrehajtható, korlátozott karakterizációs vizsgálatot közöl a szerializálásról és gyökérképzésről. A kontrollok (1) NUL-elválasztású ProofTrace tuple-kódolási azonosságot találtak függvényszinten; (2) a tesztelt függvény által előállított verifikációs gyökér nem függött a manifest verziómezőjétől; (3) üres karakterlánc és a szó szerinti ∅ marker ugyanazt a runtime-input gyökeret adta. A pozitív kontrollok szerint szokásos, commitolt mezőváltozások megváltoztatták a megfelelő hash-t vagy gyökeret. Ezek rögzített függvényen tett megfigyelések, nem bizonyított sérülékenységek: az elfogadott objektumok elérhetőségét, a downstream fogyasztói viselkedést és az elfogadhatatlan biztonsági hatást nem igazoltuk. A CIR-04-C001 továbbra is proposed; megerősítő biztonsági eredmény nincs.
+
+## 1. Bevezetés és kutatási kérdés
+
+A szoftvervégrehajtás evidenciája csak akkor hasznos, ha állításai és bizalmi feltételei egyértelműek. A hash-lánc észlelhetővé teheti a vállalt bájtok változását, az aláírás pedig egy állítást kulcshoz és bizalmi gyökérhez köthet. Egyik sem bizonyítja önmagában az állítás szemantikai igazságát, a megfigyelési forrás megbízhatóságát vagy a művelet engedélyezettségét.
+
+A CIR-04 ezt a határt vizsgálja a CIC ProofTrace és verifikációs manifest struktúráin keresztül. A kutatási kérdés:
+
+> Explicit bizalmi feltételek mellett képes-e egy verifikátor a szándék, állapot, döntés, végrehajtás és megfigyelés kötését a végrehajtótól függetlenül ellenőrizni?
+
+A kérdés szándékosan tágabb annál, hogy újraszámolható-e egy digest vagy ellenőrizhető-e egy aláírás. Érdemi válaszhoz meg kell adni, mely objektumkapcsolatokat ellenőrizzük, mely kulcsokban és gyökerekben bízunk, mit kap az offline verifikátor, és mi marad a bizonyítás határán kívül.
+
+A jelenlegi munka feltáró jellegű: egy rögzített revízió forrásvizsgálatát három, függvényszintű szerializációs kontrollal egészíti ki. Teljes fenyegetési modellt, a verifikátor teljességét vagy biztonsági hatást nem értékel.
+
+## 2. Kapcsolódó munkák
+
+A jelenlegi összevetés legközelebbi előzménye az [in-toto](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias), amely szoftverellátási láncok workflow-lépéseit és anyagait rögzíti és ellenőrzi. Az aláírt layout deklarálja az elvárt lépéseket és végrehajtókat; az aláírt link-metaadatok rögzítik a végrehajtott lépéseket; a verifikátor pedig a linkeket a layouthoz és a kulcskiosztáshoz méri. Érdemi összevetéshez mindkét verifikátort ugyanazon artifact-előzményen és bizalmi feltételek mellett kellene futtatni, majd a hiányzó lépés, hibás végrehajtó, módosított anyag és érvénytelen aláírás észlelését összehasonlítani.
+
+A CIC manifestje és ProofTrace-je implementációspecifikus objektumok: a manifest hat kategória build-evidenciát köt le, a ProofTrace rendezett végrehajtási lépéseket láncol. Ez a szerkezeti különbség nem bizonyítja, hogy a CIC helyettesíti vagy javítja az in-toto-t. Ehhez összehasonlító protokoll és végrehajtott kontrollok kellenek.
+
+A korábbi draft a proof-carrying authorization és attestation formátumokat is összehasonlítási irányként jelöli. A DSSE-hez hasonló aláírt állításburkoló aláírásreprezentációval foglalkozik; a jelen munka ezt nem értékelte a CIC-kel szemben. Az irodalomjegyzék és a fenyegetési modell összevetése előzetes, szisztematikus szakirodalmi áttekintés nem készült.
+
+## 3. Módszer és vizsgálati terv
+
+### 3.1 Állítások és bizalmi határok
+
+Az elemzés külön verifikációs állításként kezeli:
+
+1. **Tartalmi integritás:** a megadott bájtok újra előállítják a deklarált digesteket és Merkle-gyökereket.
+2. **Végrehajtási láncolat:** a rendezett trace a deklarált forrás/workflow-kontextust a lépésnevekkel, modulokkal és bemeneti/kimeneti digesteikkel köti össze.
+3. **Aláíró hitelessége:** az aláírás érvényes egy függetlenül megadott bizalmi gyökér és a kulcsokra vonatkozó feltételezések mellett.
+4. **Jogosultság:** az irányadó policy és döntés engedélyezi a műveletet.
+5. **A végrehajtás igazsága:** a megnevezett végrehajtó ténylegesen végrehajtotta a reprezentált műveletet és előállította a jelzett kimenetet.
+6. **A megfigyelés igazsága:** a rögzített megfigyelés pontosan reprezentálja a külső állapotot.
+
+Az első kettő újraszámítással és ellenőrzött bájt-/mezőmutációkkal karakterizálható. Az aláíró hitelessége bizalmi gyökértől és kulcskezelési feltételezésektől is függ. A jogosultság, a végrehajtás igazsága és a megfigyelés igazsága a hash-konzisztencián túlmutató evidenciát kíván. Ezért a vizsgálat nem sűríti ezeket egyetlen „verified” eredménybe.
+
+### 3.2 Korlátozott karakterizációs módszer
+
+Három kontroll futott a CIC-Relay pontos forráspinről készített ideiglenes checkoutján. A workflow ellenőrizte a checkout SHA-t, három tesztforrást másolt ebbe az ideiglenes checkoutba, majd a meglévő package-tesztekkel futtatta őket. A bemásolt tesztek CI-only, nem követett overlay-k voltak; a CentralInfraCore/CIC_Relay repositoryban sem fájl, sem commit nem változott.
+
+Minden karakterizációhoz pozitív kontroll tartozott: egy közönséges, kétértelműségtől mentes, commitolt érték megváltoztatása módosította a releváns hash-t vagy gyökeret. A tesztek függvényszintű viselkedést vizsgálnak. Nem adtak objektumot éles szolgáltatásnak, nem érintettek külső célt, és nem igazolták, hogy egy magasabb szintű kontraktus minden tesztértéket elfogadna.
+
+### 3.3 Értelmezési szabály
+
+Az azonos szerializálást vagy gyökeret kizárólag implementációs megfigyelésként jelentjük. Biztonsági következményhez azt is igazolni kellene, hogy az értékeket az objektumkontraktus elfogadja, eljutnak egy fogyasztóhoz, és elfogadhatatlan döntést vagy kimenetet okoznak. Ha ezt az útvonalat nem teszteltük, az elérhetőség és a hatás ismeretlen marad.
+
+## 4. Implementáció és forrásalap
+
+A rögzített 42c1b2b510028ccc1e286071ff584c0ae639fa75 revíziónál a [proof_trace.go](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go) olyan ProofTrace-t definiál, amely workflow-azonosítót, opcionális forrásdigestet, rendezett lépésneveket és modulazonosítókat, input/output hash-eket, lánchash-t és injektált időbélyeget tartalmaz. A ComputeChainHashV1 verzió-/domain-prefixet és nyers NUL-elválasztókat használ a forrásdigesthez, workflow-azonosítóhoz és a rendezett lépéstuple-ökhöz (név, modul, inputHash, outputHash). Az időbélyeget a hívó adja meg, és nem része ennek a lánchash-nek. A forrás request/response digestet tartalmazó actuation rekordot is definiál, törzstartalom nélkül; a Rust oldali rekordhash külön anchor.
+
+Ugyanezen revízió [verifikációs manifestje](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go) hat, rendezett Merkle-részfába csoportosítja a forrást, buildkörnyezetet, bemeneteket, artifactot, validációt és auditot. A névvel ellátott levelek megtartják a mezőhatárokat; a végső gyökér a körkörös aláírási függőség elkerülése érdekében a fán kívül kap aláírást. Az implementáció meghatározza a hiányzó mezők null-marker kezelését és a WASM-artifactok kanonikus hash-elését.
+
+E forrásfájlok az adott revízió adatstruktúráit és hashlogikáját támasztják alá. Nem bizonyítják egy forráshivatkozás hitelességét, a végrehajtó kompromittálatlanságát, a rögzített kimenet igazságát vagy a művelet jogosultságát. Az aláírás kulcsához és bizalmi láncához köti az állítást; az állítás szemantikai tartalmát nem teszi igazsá.
+
+## 5. Eredmények és evidencia
+
+### 5.1 ProofTrace tuple-szerializáció
+
+A ComputeChainHashV1 mezőket nyers NUL-elválasztókkal fűz össze; a vizsgált függvény nem validálja a bemeneteket. A karakterizáció két különböző argumentumtuple-t használt: source="source", workflow="flow\0step"; illetve source="source\0flow", workflow="step". Azonos szerializált bájtokat és azonos SHA-256 lánchash-t eredményeztek:
+
+de1b1a33f79a43e829f5f690c3b57fa560969900e0fe7c03ea5439851a4ba5c5.
+
+A teszt a rögzített elrendezés alapján kiszámította mindkét preimage bájtjait, és ellenőrizte, hogy az éles függvény e bájtok SHA-256 értékét adja. Ez azonos szerializálást igazol, nem SHA-256 ütközést. A szokásos workflow-változás kontrollja módosította a hash-t.
+
+A kontrollban szereplő source-digest szándékosan nem volt érvényes Git SHA. Nem vizsgáltuk, hogy ezek az értékek bejuthatnak-e elfogadott ProofTrace-be a tényleges konstruktorokon vagy verifikátoron át. Az elfogadott objektumok elérhetősége és az, hogy a tuple-azonosság biztonsági jelentőségű-e a kontraktus szerint, ismeretlen.
+
+### 5.2 A manifest verzióhoz kötése
+
+A VerificationManifest.Version mező létezik, de a vizsgált BuildVerificationRoot függvény nem olvassa. Azonos source_ref mellett az egyébként azonos Version 1 és Version 2 manifest ugyanazt a gyökeret eredményezte:
+
+1bcf248aa1766073bfd629d31545423acf7928fdb61fa15541d649f2a565e83c.
+
+A source_ref módosítása megváltoztatta a gyökeret. Nem vizsgáltuk, hogy downstream fogyasztó külön validálja vagy köti-e a verziót, illetve hogy a verzióváltozás okozhat-e elfogadhatatlan szemantikai újraértelmezést.
+
+### 5.3 Üres érték és szó szerinti null-marker
+
+A rögzített LeafHash az üres karakterláncot NullMarker értékkel helyettesíti; a szó szerinti marker ugyanazt a bájtkódolást kapja. Az üres és a szó szerinti ∅ runtime-input érték ezért azonos gyökeret adott:
+
+0cf4262e814fb33eed2532e7a54d4e56e7fc7d61c4210507371c43f9a89402e6.
+
+Egy közönséges digestérték-kontroll módosította a gyökeret. Nem adjudikáltuk, hogy az elfogadott manifestkontraktus külön jelentést tulajdonít-e az üres értéknek és a szó szerinti markernek, illetve hogy fogyasztó támaszkodik-e a megkülönböztetésükre.
+
+### 5.4 Végrehajtási rekord
+
+A rögzített forrású workflow a [49168934482 futásban](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482), [151254949073 jobban](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482/job/151254949073) ellenőrizte a pontos Relay checkoutot, és sikeresen futtatta a meglévő ./core/cabinet, ./cmd/relay és ./pkg/merkle package-teszteket, valamint a három karakterizációs tesztet és pozitív kontrolljaikat. Ugyanezek a kontrollok a [49169179991 futásban](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169179991) is átmentek.
+
+A végleges evidencia-HEAD teljesítette a [49169365405 célzott rögzített kontrollfutást](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365405) és a [49169365421 Research integrity futást](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365421). A [49171983311 kéziratfutás](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49171983311) a megelőző kéziratverzió történeti ellenőrzése, nem a jelenlegi szöveg CI-eredménye.
+
+A tesztparancsok bevezetése utáni első workflow-próbálkozást a [49168819534 futás](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168819534) megszakította, miközben a parancsválasztókat javították. Nem adott teszteredményt, tehát sem bukásnak, sem sikernek nem számít. Egy korábbi lokális próbálkozás Go hiánya miatt el sem indult; a tényleges végrehajtási evidenciát a rögzített CI-futások adják.
+
+A [CIR-04-SERIALIZATION-CHARACTERIZATION-001 evidenciarekord](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md) tartalmazza a pontos eljárást, megfigyeléseket, hash-eket, kontrollokat és értelmezési korlátokat.
+
+## 6. Diszkusszió
+
+A három kontroll azt mutatja, hogy forrásszintű hash- vagy szerializációs szabályok olyan viselkedést rejthetnek, amely nem látszik, ha a review csak a hash vagy verziómező meglétét ellenőrzi. Nem mutatják azonban, hogy a viselkedés kihasználható vagy sérti a fogyasztói kontraktust. A különbség fontos: azonos függvényszintű gyökerek a vizsgált függvényről szóló megfigyelések; sérülékenységhez elfogadott útvonal és káros következmény szükséges.
+
+Az eredmények azt is tisztázzák, miért kell a „verifikációt” felbontani. Egy verifikátor helyesen megállapíthatja a bájtintegritást és a végrehajtási lépések láncolatát, miközben nem tudja igazolni, hogy a végrehajtó igazat mondott, a megfigyelési forrás megbízható volt, vagy a művelet jogosult. Egy kizárólag integritást ellenőrző komponensnél az, hogy egy hamis, de konzisztensen hash-elt megfigyelés átmegy, önmagában nem feltétlenül az ellenőrzés hibája. A kontraktusnak kell megmondania, mely réteg felelős ezért a következtetésért.
+
+Az in-toto-val vagy más attestation-megoldásokkal végzett jövőbeli összevetésnek azonos artifact-előzményt, explicit bizalmi feltételeket és függetlenül meghatározott mutációkészletet kell használnia. Minden verifikátor következtetéseit állításdimenziónként kell jelenteni, nem egyetlen pass/fail eredményként.
+
+## 7. Korlátok
+
+A munka egy CIC-Relay-revízió forrásvizsgálatára és három korlátozott, függvényszintű karakterizációra terjed ki. Nem hajtottunk végre támadást, nem értékeltünk éles szolgáltatást, és nem igazoltuk a kétértelmű bemenetek végponttól végpontig tartó elérhetőségét elfogadott objektumokban. Nem vizsgáltuk a downstream verziókötést, az üres érték és marker megkülönböztetésére támaszkodó fogyasztókat, a kulcskompromittálást, replay-védelmet, frissességet, hiányos trace-eket vagy a megfigyelési forrás igazságát.
+
+A tesztek nem igazolják a verifikátor teljességét egy meg nem adott fenyegetési modellel szemben. A bizalmi feltételeket, kulcsőrzést, elfogadott objektumkontraktusokat és jogosultsági evidenciát teljesebb fenyegetési modellben és független ellenőrzési stratégiában kell rögzíteni. A kapcsolódó irodalom áttekintése előzetes és nem szisztematikus. A korábbi lokális teszt Go hiánya miatt nem futott; a sikeres végrehajtási evidenciát a rögzített GitHub Actions-futások adják.
+
+A három szerializációs hipotézis hatásvizsgálati kérdésként nyitva marad. Sérülékenységet, biztonsági hatást vagy biztonsági garanciát nem igazoltunk; a CIR-04-C001 státusza proposed. Megerősítő eredmény nincs.
+
+## 8. Következtetés
+
+A rögzített CIC-Relay-revízió hat kategóriájú Merkle verifikációs manifestet és külön láncolt ProofTrace-t tartalmaz. Három végrehajtható kontroll karakterizálta a NUL-elválasztású tuple-kódolást, a manifestverzió kihagyását a tesztelt gyökérfüggvényből, valamint az üres karakterlánc és a szó szerinti null-marker összemosását. A pozitív kontrollok megerősítették, hogy a közönséges commitolt mezőváltozások módosították a digestet vagy gyökeret.
+
+E megfigyelések hasznos alapot adnak a következő, kontraktszintű tesztekhez, de nem igazolják az elfogadott objektumok elérhetőségét vagy a biztonsági hatást. A védhető következtetés korlátozott: a vizsgált függvények a megadott bemeneteken a jelentett szerializációs viselkedést mutatják. A tágabb kérdés — hogy ezek a viselkedések elfogadott kontraktusok és explicit bizalmi feltételek mellett befolyásolják-e a verifikátor döntését — nyitott.
+
+## Hivatkozások
+
+1. CIC-Relay, proof_trace.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
+2. CIC-Relay, manifest.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go
+3. Torres-Arias és mtsai. “in-toto: Providing farm-to-table guarantees for bits and bytes.” USENIX Security 2019 — https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
+4. in-toto specifikáció — https://github.com/in-toto/specification/blob/master/in-toto-spec.md
+5. CIR-04-SERIALIZATION-CHARACTERIZATION-001, forrás-revízióhoz kötött evidencia a 77d652fd5fca7213377074b07926a74b0b83afaa evidencia-HEAD-en — https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md
