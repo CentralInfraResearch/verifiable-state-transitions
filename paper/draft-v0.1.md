@@ -1,7 +1,7 @@
 # CIR-04 — Verifiable Semantic State Transitions
 
-**Working manuscript v0.4 · 2026-12-13**  
-**Claim:** CIR-04-C001, proposed. **Empirical results:** not yet available. **Not peer reviewed.**
+**Working manuscript v0.5 · 2026-12-13**  
+**Claim:** CIR-04-C001, proposed. **Security impact results:** not established. **Not peer reviewed.**
 
 ## Abstract
 
@@ -90,3 +90,18 @@ The pinned source files establish the serialization and hash construction descri
 The next evaluation should bind each threat to an oracle and artifact: byte substitution, omitted/reordered step, wrong source anchor, stale but valid signature, untrusted key, partial trace, and a truthful digest over a false observation. The final case is expected to pass a pure integrity check; correctly identifying that boundary is itself a test of the verifier's stated contract. CIR-04-C001 remains proposed.
 
 **References:** [CIC-Relay pinned ProofTrace](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go); [pinned verification manifest](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go); [in-toto USENIX Security 2019 paper](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias); [in-toto specification](https://github.com/in-toto/specification/blob/master/in-toto-spec.md).
+
+
+## v0.5 — Bounded serialization characterization at a pinned revision
+
+At CIC-Relay commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`, three bounded tests characterized the hash inputs without changing the CentralInfraCore repository:
+
+1. **ProofTrace tuple encoding.** `ComputeChainHashV1` concatenates source digest, workflow ID, and step fields with raw NUL separators. Two distinct raw argument tuples produced identical serialized bytes and chain hash in the function-level control. The test's source-digest value was intentionally not a valid Git SHA; accepted-object reachability was not tested.
+2. **Manifest version.** `BuildVerificationRoot` did not read the `Version` field: otherwise identical Version 1 and Version 2 manifests produced the same root. Whether a consumer validates version separately remains untested.
+3. **Empty-value marker.** An empty runtime-input value and literal `∅` produced the same root because the leaf encoder substitutes the marker for empty strings. The manifest contract's semantic distinction between those values remains unadjudicated.
+
+The controls ran in [CIR-04 pinned-source CI run 49168934482](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482) after verifying the exact Relay source pin. Existing package suites also passed in that run. Each characterization included a positive control showing that an ordinary committed-field change changes the hash/root.
+
+These observations establish behavior of the pinned functions, not a vulnerability. We did not demonstrate accepted-object reachability for the NUL tuple, downstream version confusion, or a contract violation caused by empty/marker aliasing. Accordingly, the security consequences of all three hypotheses remain open, CIR-04-C001 remains proposed, and no security assurance or claim promotion follows from these tests.
+
+Evidence details and exact reproduction controls: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/research/cir-04-threat-model/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
