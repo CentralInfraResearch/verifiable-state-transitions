@@ -1,15 +1,34 @@
 // Package cabinet characterization test, copied to the pinned Relay checkout by CI.
 package cabinet
 
-import "testing"
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"testing"
+)
 
-// This is a function-level encoding characterization. It does not assert that
-// the two values are accepted by any higher-level ProofTrace contract.
+// This mirrors the exact field order and separators at the pinned source.
+// It is a function-level encoding characterization, not an accepted-object exploit.
+func cir04NULPreimage(sourceDigest, workflowID string) []byte {
+	return []byte("CICCHAINv1\x00" + sourceDigest + "\x00" + workflowID + "\x00")
+}
+
 func TestCIR04NULTupleSerializationCharacterization(t *testing.T) {
+	// Distinct (sourceDigest, workflowID) tuples with the same serialized bytes.
+	firstPreimage := cir04NULPreimage("source", "flow\x00step")
+	secondPreimage := cir04NULPreimage("source\x00flow", "step")
+	if string(firstPreimage) != string(secondPreimage) {
+		t.Fatalf("characterization inputs did not produce identical preimage bytes: %q and %q", firstPreimage, secondPreimage)
+	}
+
 	first := ComputeChainHashV1("flow\x00step", "source", nil)
 	second := ComputeChainHashV1("step", "source\x00flow", nil)
 	if first != second {
-		t.Fatalf("expected the distinct field tuples to serialize to the same NUL-delimited input; got %s and %s", first, second)
+		t.Fatalf("identical encoded bytes produced different chain hashes: %s and %s", first, second)
+	}
+	digest := sha256.Sum256(firstPreimage)
+	if first != hex.EncodeToString(digest[:]) {
+		t.Fatalf("production hash does not match SHA-256 of characterized preimage: got %s", first)
 	}
 
 	// Positive control: an ordinary field change still affects the chain hash.
@@ -17,5 +36,5 @@ func TestCIR04NULTupleSerializationCharacterization(t *testing.T) {
 	if first == control {
 		t.Fatal("ordinary workflow change did not alter the chain hash")
 	}
-	t.Logf("observed equal chain hashes for distinct tuples: %s", first)
+	t.Logf("distinct tuples share exact bytes and chain hash %s", first)
 }
