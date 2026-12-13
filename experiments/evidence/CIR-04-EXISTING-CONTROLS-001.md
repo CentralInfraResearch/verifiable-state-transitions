@@ -26,7 +26,14 @@ go test ./cmd/relay -run 'Test.*Proof|Test.*Commit' -count=1
 go test ./pkg/merkle -count=1
 ```
 
-These commands are proposed reproductions of existing tests, not executions performed in this review. Record Go version, platform, exact command output, and checkout SHA when they are run.
+A local attempt in the Codex execution environment could not run because `go` is not installed; no local pass is claimed. To execute the controls reproducibly, the CIR-04 draft PR adds a read-only [pinned-source CI workflow](../../.github/workflows/cir04-pinned-controls.yml). It checks out the exact Relay commit, verifies `git rev-parse HEAD`, installs Go 1.26.12, then runs the three package suites above at package scope (without the narrower test-name filters).
+
+That CI control completed successfully at [run 49165251300](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49165251300), job 151243165050. The job log reports:
+- `centralrelay/core/cabinet`: PASS (2.696s)
+- `centralrelay/cmd/relay`: PASS (4.972s)
+- `centralrelay/pkg/merkle`: PASS (0.005s)
+
+The workflow is pinned to source commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`; the run verifies that pin before executing. The run proves these package tests execute and pass in that CI environment. It does not convert their narrow structural assertions into authenticity, completeness, freshness, authorization, execution-truth, or observation-truth guarantees.
 
 ## Claim boundary
 
