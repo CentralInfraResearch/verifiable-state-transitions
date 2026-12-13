@@ -1,6 +1,6 @@
 # CIR-04 — Verifiable Semantic State Transitions
 
-**Working manuscript v0.1 · 2026-12-13**  
+**Working manuscript v0.4 · 2026-12-13**  
 **Claim:** CIR-04-C001, proposed. **Empirical results:** not yet available. **Not peer reviewed.**
 
 ## Abstract
@@ -65,3 +65,28 @@ The implementation suggests a layered verification argument:
 4. **Semantic truth and authorization:** require evidence outside the hash chain, including trustworthy observation and policy decision records.
 
 The first three layers can be tested with byte mutation, field substitution, step reordering, wrong source/workflow anchors, malformed encodings, and invalid signer chains. The fourth needs a threat model and independent evidence; a passing digest test cannot stand in for it. Current source inspection establishes implementation structure, while the research claim still needs adversarial evaluation and an explicit account of key custody, replay, incomplete traces, and untrusted observation sources. CIR-04-C001 remains proposed.
+
+
+## v0.4 — Verification semantics, worked mutation, and related systems
+
+### A concrete integrity argument
+
+The pinned CIC-Relay manifest orders six subtrees—source, build environment, inputs, artifact, validation, and audit—and hashes named leaves into a root. ProofTrace separately chains a workflow/source anchor with ordered step tuples containing names, module identifiers, and input/output digests. A verifier can recompute these commitments from supplied bytes and reject a changed leaf or reordered step.
+
+For example, changing one recorded step output while leaving the old chain root and signature untouched should fail recomputation or signature verification. That negative control tests integrity binding. It does not show that the recorded output was actually produced by the named module: a compromised executor could sign a false statement, and a verifier that trusts the same compromised key would still accept its authorship. Nor does a valid trace show that policy authorized the action unless the policy decision itself is bound and independently checked.
+
+The current implementation thus supports a layered claim: hash consistency; linkage among declared steps; signer authenticity relative to a supplied trust root; and, only with additional evidence, semantic truth and authorization. These layers must not be collapsed into a single “verified” boolean in the research measures.
+
+### Comparison with in-toto and attestation formats
+
+The in-toto framework uses a signed layout to declare required supply-chain steps and functionaries, and signed link metadata to record each performed step. Its verifier checks whether the observed links satisfy the declared layout and key assignments ([Torres-Arias et al., USENIX Security 2019](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias)). This is close prior art for workflow-step provenance and verification. A meaningful comparison should test the same artifact history and threat assumptions through both verifiers, then report which missing step, wrong functionary, altered material, or invalid signature each detects.
+
+CIC's current manifest and ProofTrace should not be described as replacing in-toto. The manifest's six-part content commitment and the trace's execution chain are implementation-specific objects; their practical distinction must be shown against an explicit comparison protocol. Signed statement formats such as DSSE define an envelope/signature representation; they do not themselves define whether a particular workflow was authorized or whether an observation is true.
+
+### What existing code and test artifacts can establish
+
+The pinned source files establish the serialization and hash construction described above. Existing repository CI and conformance tests show that the stated test suite ran successfully at particular revisions. Without a frozen threat model, independent verifier, and adversarial corpus, they do not establish verifier completeness, resistance to compromised signing infrastructure, replay protection, freshness, or truth of observations.
+
+The next evaluation should bind each threat to an oracle and artifact: byte substitution, omitted/reordered step, wrong source anchor, stale but valid signature, untrusted key, partial trace, and a truthful digest over a false observation. The final case is expected to pass a pure integrity check; correctly identifying that boundary is itself a test of the verifier's stated contract. CIR-04-C001 remains proposed.
+
+**References:** [CIC-Relay pinned ProofTrace](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go); [pinned verification manifest](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go); [in-toto USENIX Security 2019 paper](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias); [in-toto specification](https://github.com/in-toto/specification/blob/master/in-toto-spec.md).
