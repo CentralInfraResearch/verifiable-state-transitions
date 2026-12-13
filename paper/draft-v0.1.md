@@ -30,3 +30,16 @@ CIR-04-C001 remains proposed, with no evidence or review references. This draft 
 ## Limitations and next work
 
 A verifier's success under a narrow test set does not prove completeness against an unstated threat model. The next step is to freeze the trust model and verification contract, then derive positive and negative controls before implementation results are examined.
+
+
+## Source-survey addendum (v0.2 · 2026-12-13)
+
+### Existing CIC implementation evidence
+
+At public CIC-Relay commit [42c1b2b, proof_trace.go](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go), a ProofTrace records workflow identity, an optional source digest, ordered step names/modules and input/output hashes, a chain hash, and an injected timestamp. The chain-hash format uses a version/domain prefix and binds the source digest and workflow ID. The same revision's [verification manifest](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go) groups source, build environment, inputs, artifact, validation, and audit fields into a Merkle root. These files establish implemented data structures and hashing logic at that revision; they do not establish that observations are true, keys are uncompromised, or an action was authorized. The trust assumptions and verifier behavior still require separate evaluation.
+
+### Initial related work (not a systematic review)
+
+[in-toto](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias) is a published software supply-chain framework for recording and verifying steps and materials across a workflow. It is close prior art for actor/step provenance and verification. The comparison should identify which bindings CIC's ProofTrace adds or omits, and compare the verifier's conclusions under an explicit threat model. A matching digest or valid signature is an integrity/provenance statement under key assumptions; it is not a proof of the truth of an observation or the legitimacy of the policy that authorized an action.
+
+The bibliography and threat-model comparison are preliminary. No attack evaluation or security claim is made in this addendum.
