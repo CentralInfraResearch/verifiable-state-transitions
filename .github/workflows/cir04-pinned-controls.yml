@@ -50,5 +50,5 @@ jobs:
         working-directory: relay
         run: |
           go test ./core/cabinet ./cmd/relay ./pkg/merkle -count=1
-          go test ./core/cabinet -run '^TestCIR04NULTupleSerializationCharacterization -count=1 -v
-          go test ./pkg/merkle -run '^(TestCIR04ManifestVersionRootBindingCharacterization|TestCIR04EmptyVsLiteralNullMarkerCharacterization) -count=1 -v
+          go test ./core/cabinet -run TestCIR04NULTupleSerializationCharacterization -count=1 -v
+          go test ./pkg/merkle -run "TestCIR04ManifestVersionRootBindingCharacterization|TestCIR04EmptyVsLiteralNullMarkerCharacterization" -count=1 -v
