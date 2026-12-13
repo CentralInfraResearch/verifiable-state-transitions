@@ -41,4 +41,4 @@ The current controls support narrow statements about deterministic hashing, decl
 
 The null-marker equality is an observed test assertion, not a confirmed vulnerability. Its significance depends on the field contract and on whether the two inputs are semantically distinct in an accepted object. Do not call it a collision exploit without a demonstrated contract violation and end-to-end control.
 
-The three serialization hypotheses in the threat-model draft remain hypotheses until source bytes, contract semantics, and targeted controls are independently examined. No attack, exploit, claim promotion, or rollout is authorized by this inventory.
+The three serialization behaviors have since been source-checked and characterized with bounded pinned-source tests; see [CIR-04-SERIALIZATION-CHARACTERIZATION-001](CIR-04-SERIALIZATION-CHARACTERIZATION-001.md). Their security consequences remain unresolved because accepted-object reachability and semantic contracts were not established. No vulnerability, attack, claim promotion, or rollout is asserted by this inventory.
