@@ -1,0 +1,22 @@
+// Package merkle characterization test, copied to the pinned Relay checkout by CI.
+package merkle
+
+import "testing"
+
+func TestCIR04EmptyVsLiteralNullMarkerCharacterization(t *testing.T) {
+	empty := &VerificationManifest{Inputs: InputsFields{RuntimeInputDigest: ""}}
+	literal := &VerificationManifest{Inputs: InputsFields{RuntimeInputDigest: NullMarker}}
+
+	emptyRoot := BuildVerificationRoot(empty)
+	literalRoot := BuildVerificationRoot(literal)
+	if emptyRoot != literalRoot {
+		t.Fatalf("observed empty and literal marker unexpectedly produced different roots: empty=%s marker=%s", emptyRoot, literalRoot)
+	}
+
+	// Positive control: a distinct ordinary value changes this committed field.
+	ordinary := &VerificationManifest{Inputs: InputsFields{RuntimeInputDigest: "sha256:example"}}
+	if emptyRoot == BuildVerificationRoot(ordinary) {
+		t.Fatal("ordinary runtime input digest did not change the root")
+	}
+	t.Logf("empty and literal marker produced the same root: %s", emptyRoot)
+}
