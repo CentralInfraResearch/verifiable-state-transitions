@@ -1,6 +1,6 @@
 # CIR-04 — Verifiable Semantic State Transitions
 
-**Working manuscript v0.5 · 2026-12-13**  
+**Working manuscript v0.6 · 2026-12-13**  
 **Claim:** CIR-04-C001, proposed. **Security impact results:** not established. **Not peer reviewed.**
 
 ## Abstract
@@ -100,8 +100,12 @@ At CIC-Relay commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`, three bounded te
 2. **Manifest version.** `BuildVerificationRoot` did not read the `Version` field: otherwise identical Version 1 and Version 2 manifests produced the same root. Whether a consumer validates version separately remains untested.
 3. **Empty-value marker.** An empty runtime-input value and literal `∅` produced the same root because the leaf encoder substitutes the marker for empty strings. The manifest contract's semantic distinction between those values remains unadjudicated.
 
-The controls ran in [CIR-04 pinned-source CI run 49168934482](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482) after verifying the exact Relay source pin. Existing package suites also passed in that run. Each characterization included a positive control showing that an ordinary committed-field change changes the hash/root.
+The controls first ran in [CIR-04 pinned-source CI run 49168934482](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482) after verifying the exact Relay source pin. The final evidence HEAD also passed the [targeted pinned-control run 49169365405](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365405) and [Research integrity run 49169365421](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365421). Each characterization included a positive control showing that an ordinary committed-field change changes the hash/root.
 
 These observations establish behavior of the pinned functions, not a vulnerability. We did not demonstrate accepted-object reachability for the NUL tuple, downstream version confusion, or a contract violation caused by empty/marker aliasing. Accordingly, the security consequences of all three hypotheses remain open, CIR-04-C001 remains proposed, and no security assurance or claim promotion follows from these tests.
 
 Evidence details and exact reproduction controls: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
+
+## v0.6 revision note
+
+Adds the final pinned-control and integrity CI references for the three bounded serialization characterizations. The results remain function-level observations; no security impact or claim promotion is asserted.
