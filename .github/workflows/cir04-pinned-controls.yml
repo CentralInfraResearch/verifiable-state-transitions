@@ -39,8 +39,16 @@ jobs:
           go-version: "1.26.12"
           cache: false
 
-      - name: Verify source pin and run existing proof controls
+      - name: Verify source pin and stage characterization tests
+        run: |
+          test "$(git -C relay rev-parse HEAD)" = "42c1b2b510028ccc1e286071ff584c0ae639fa75"
+          cp experiments/controls/serialization/chain_nul_characterization.go.txt relay/core/cabinet/cir04_serialization_nul_test.go
+          cp experiments/controls/serialization/manifest_version_characterization.go.txt relay/pkg/merkle/cir04_serialization_version_test.go
+          cp experiments/controls/serialization/null_marker_characterization.go.txt relay/pkg/merkle/cir04_serialization_null_test.go
+
+      - name: Run existing package controls and bounded serialization tests
         working-directory: relay
         run: |
-          test "$(git rev-parse HEAD)" = "42c1b2b510028ccc1e286071ff584c0ae639fa75"
           go test ./core/cabinet ./cmd/relay ./pkg/merkle -count=1
+          go test ./core/cabinet -run '^TestCIR04NULTupleSerializationCharacterization -count=1 -v
+          go test ./pkg/merkle -run '^(TestCIR04ManifestVersionRootBindingCharacterization|TestCIR04EmptyVsLiteralNullMarkerCharacterization) -count=1 -v
