@@ -1,111 +1,133 @@
-# CIR-04 — Verifiable Semantic State Transitions
+# Verifiable Semantic State Transitions: Claims, Trust Boundaries, and Pinned-Source Characterization
 
-**Working manuscript v0.6 · 2026-12-13**  
-**Claim:** CIR-04-C001, proposed. **Security impact results:** not established. **Not peer reviewed.**
+**CIR-04 · Manuscript v0.7 · 2026-12-13**  
+**Research claim:** CIR-04-C001 — proposed  
+**Security impact:** not established  
+**Review status:** draft; not peer reviewed
 
 ## Abstract
 
-This proposal asks whether, under explicit trust assumptions, a verifier can check bindings among intent, state, decision, execution, and observation independently of the executor. The central methodological distinction is between artifact integrity and truth: a valid digest or signature can establish that bytes match a commitment under stated keys, but does not by itself establish that an observation is accurate or an action was authorized. The draft threat model distinguishes the verification claims, and a bounded pinned-source test pass has characterized three serialization behaviors. No end-to-end security impact or complete security evaluation has been demonstrated.
+This paper examines whether, under explicit trust assumptions, a verifier can check bindings among intent, state, decision, execution, and observation independently of the executor. It separates artifact integrity, execution linkage, signer authenticity, authorization, execution truth, and observation truth: a digest or signature can establish consistency with a commitment under stated assumptions, but does not by itself establish that an observation is accurate or an action was authorized.
 
-## Research question
+The paper describes the relevant data structures at pinned CIC-Relay revision `42c1b2b510028ccc1e286071ff584c0ae639fa75` and reports three bounded, executable characterizations of serialization and root construction at that revision. The controls found (1) a NUL-delimited ProofTrace tuple encoding collision at function level, (2) a manifest version field that does not affect the verification root produced by the tested function, and (3) an empty-string/literal-`∅` alias in a runtime-input root. Positive controls showed that ordinary committed-field changes changed the corresponding hash or root. These are pinned-function observations, not demonstrated vulnerabilities: accepted-object reachability, downstream consumer behavior, and unacceptable security impact were not established. CIR-04-C001 remains proposed; there is no confirmatory security result.
 
-Under explicit trust assumptions, can a verifier check the binding of intent, state, decision, execution, and observation independently of the executor?
+## 1. Introduction and research question
 
-## Proposed evaluation
+Software execution evidence is useful only when its claims and trust assumptions are explicit. A chain of hashes can make changes detectable relative to committed bytes, while a signature can authenticate a statement relative to a key and trust root. Neither mechanism alone establishes the semantic truth of the statement, the trustworthiness of the observation source, or the authorization of the action being described.
 
-The repository identifies threat model, trust boundaries, offline verification, and negative cases as required scope. Before testing, a protocol should define:
-- actors, keys, trusted roots, and compromise assumptions;
-- the exact objects and links being verified;
-- what an offline verifier can and cannot conclude;
-- adversarial mutations and expected rejection behavior;
-- separation of integrity, provenance, authorization, execution, and truth claims;
-- independent implementations or test vectors for verification.
+CIR-04 studies this boundary in the context of CIC's ProofTrace and verification-manifest structures. The research question is:
 
-The listed prior-art seeds—in-toto, proof-carrying authorization, and attestations—have not yet been expanded into a verified bibliography or systematic comparison.
+> Under explicit trust assumptions, can a verifier check the binding of intent, state, decision, execution, and observation independently of the executor?
 
-## Evidence available
+The question is intentionally broader than whether a digest recomputes or a signature verifies. A meaningful answer must state which object relationships are checked, which keys and roots are trusted, what is supplied to an offline verifier, and what conclusions remain outside the proof.
 
-CIR-04-C001 remains proposed. The draft links the pinned-source controls and a bounded serialization characterization run. No attack or end-to-end negative-control result is reported, and no security assurance claim is made.
+The current work is exploratory. It combines source inspection at one pinned revision with bounded function-level serialization controls. It does not evaluate a complete threat model, claim verifier completeness, or establish a security impact.
 
-## Limitations and next work
+## 2. Related work
 
-A verifier's success under a narrow test set does not prove completeness against an unstated threat model. The next step is to adjudicate whether the characterized inputs are reachable under accepted object contracts and whether omitted version binding or empty-marker equivalence changes a consumer decision. Any follow-up control must target that concrete contract; function-level hash equality alone does not establish impact.
+The closest prior-work seed in the current comparison is [in-toto](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias), a software supply-chain framework that records and verifies workflow steps and materials. Its signed layout declares required steps and functionaries; signed link metadata records performed steps, and the verifier checks the observed links against that layout and its key assignments. A substantive comparison with CIC would apply both verifiers to the same artifact history and threat assumptions, then compare detection of a missing step, wrong functionary, altered material, or invalid signature.
 
+CIC's manifest and ProofTrace are implementation-specific objects: the manifest commits to six categories of build evidence, while ProofTrace links ordered execution-step records. This structural difference is not evidence that CIC replaces or improves on in-toto. That conclusion would require a comparative protocol and executed controls.
 
-## Source-survey addendum (v0.2 · 2026-12-13)
+The existing draft also identifies proof-carrying authorization and attestation formats as comparison areas. It notes that a signed-statement envelope such as DSSE concerns signature representation; the present work has not evaluated it against CIC. The bibliography and threat-model comparison remain preliminary, and no systematic literature review has been completed.
 
-### Existing CIC implementation evidence
+## 3. Method and design
 
-At public CIC-Relay commit [42c1b2b, proof_trace.go](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go), a ProofTrace records workflow identity, an optional source digest, ordered step names/modules and input/output hashes, a chain hash, and an injected timestamp. The chain-hash format uses a version/domain prefix and binds the source digest and workflow ID. The same revision's [verification manifest](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go) groups source, build environment, inputs, artifact, validation, and audit fields into a Merkle root. These files establish implemented data structures and hashing logic at that revision; they do not establish that observations are true, keys are uncompromised, or an action was authorized. The trust assumptions and verifier behavior still require separate evaluation.
+### 3.1 Claims and trust boundaries
 
-### Initial related work (not a systematic review)
+The analysis treats the following as distinct verification claims:
 
-[in-toto](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias) is a published software supply-chain framework for recording and verifying steps and materials across a workflow. It is close prior art for actor/step provenance and verification. The comparison should identify which bindings CIC's ProofTrace adds or omits, and compare the verifier's conclusions under an explicit threat model. A matching digest or valid signature is an integrity/provenance statement under key assumptions; it is not a proof of the truth of an observation or the legitimacy of the policy that authorized an action.
+1. **Content integrity:** supplied bytes reproduce the declared digests and Merkle roots.
+2. **Execution linkage:** an ordered trace links declared source/workflow context with step names, modules, and input/output digests.
+3. **Signer authenticity:** a signature validates against an independently supplied trust root and the relevant key assumptions.
+4. **Authorization:** the governing policy and decision permit the action.
+5. **Execution truth:** the named executor actually performed the represented operation and produced the represented output.
+6. **Observation truth:** the recorded observation accurately represents the external state.
 
-The bibliography and threat-model comparison are preliminary. No attack evaluation or security claim is made in this addendum.
+The first two can be characterized by recomputation and controlled byte/field mutations. Signer authenticity additionally depends on trust-root and key-custody assumptions. Authorization, execution truth, and observation truth require evidence beyond hash consistency. The study therefore does not collapse these dimensions into a single “verified” outcome.
 
+### 3.2 Bounded characterization method
 
-## v0.3 — Implementation-level mechanism analysis
+Three controls were run against an ephemeral checkout of the exact CIC-Relay source pin. The workflow verified the checkout SHA, copied three test sources into that temporary checkout, and ran them with the existing package suites. The copied tests were untracked CI-only overlays; no file or commit in CentralInfraCore/CIC_Relay was changed.
 
-### Two commitments with different scopes
+Each characterization included a positive control in which an ordinary, non-ambiguous committed value changed the relevant hash or root. The tests exercise function-level behavior. They do not submit an object to a production service, exercise an external target, or establish that a higher-level contract accepts every test value.
 
-At pinned CIC-Relay revision `42c1b2b510028ccc1e286071ff584c0ae639fa75`, the build manifest commits to six ordered categories: source, build environment, declared inputs, artifact, validation, and audit. Each category is a Merkle subtree; named leaves preserve field boundaries, and a final root is signed outside the tree to avoid a circular signature dependency. The [manifest implementation](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go) also defines null-marker handling for absent fields and canonical WASM artifact hashing.
+### 3.3 Interpretation rule
 
-The execution ProofTrace uses a separate chain construction. In `ComputeChainHashV1`, a version prefix and NUL separators domain-separate the source digest, workflow ID, and ordered step tuples `(name, module, inputHash, outputHash)`. A caller injects the timestamp; it is not part of this chain hash. The [ProofTrace source](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go) further shows an actuation record carrying request/response digests rather than body contents, with a Rust-side record hash available as a separate anchor.
+A matching serialization or root is reported as an implementation observation only. To establish a security consequence, further evidence would need to show that the relevant values are accepted under the object contract, reach a consumer, and cause an unacceptable decision or outcome. Where that path is untested, reachability and impact remain unknown.
 
-These structures bind bytes and declared provenance under explicit hash and key assumptions. They do not independently establish that a source reference is authentic, that an observed output is true, that an executor was uncompromised, or that the governing policy authorized the action. A signature authenticates a statement relative to its key and trust chain; it does not make the statement's semantic content true.
+## 4. Implementation and source basis
 
-### Verification boundary and threat-model questions
+At pinned revision `42c1b2b510028ccc1e286071ff584c0ae639fa75`, [`proof_trace.go`](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go) defines a ProofTrace containing workflow identity, an optional source digest, ordered step names and module identifiers, input/output hashes, a chain hash, and an injected timestamp. The `ComputeChainHashV1` construction uses a version/domain prefix and raw NUL separators for the source digest, workflow ID, and ordered step tuples `(name, module, inputHash, outputHash)`. The timestamp is caller-injected and is not included in this chain hash. The source also contains an actuation record with request/response digests rather than body contents; a Rust-side record hash is a separate anchor.
 
-The implementation suggests a layered verification argument:
+The same revision's [verification manifest](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go) groups source, build environment, inputs, artifact, validation, and audit into six ordered Merkle subtrees. Named leaves preserve field boundaries; a final root is signed outside the tree to avoid a circular signature dependency. The implementation defines null-marker handling for absent fields and canonical WASM artifact hashing.
 
-1. **Content integrity:** recompute canonical digests and Merkle roots from the supplied manifest.
-2. **Execution linkage:** verify that the ordered trace chain starts from the declared source/workflow context and links each step's input and output digests.
-3. **Signer trust:** validate the external signature against an independently supplied trust root.
-4. **Semantic truth and authorization:** require evidence outside the hash chain, including trustworthy observation and policy decision records.
+These source files establish the described data structures and hashing logic at that revision. They do not establish that a source reference is authentic, that an executor was uncompromised, that a recorded output is true, or that policy authorized an action. A signature authenticates a statement relative to its key and trust chain; it does not make the statement's semantic content true.
 
-The first three layers can be tested with byte mutation, field substitution, step reordering, wrong source/workflow anchors, malformed encodings, and invalid signer chains. The fourth needs a threat model and independent evidence; a passing digest test cannot stand in for it. Current source inspection establishes implementation structure, while the research claim still needs adversarial evaluation and an explicit account of key custody, replay, incomplete traces, and untrusted observation sources. CIR-04-C001 remains proposed.
+## 5. Results and evidence
 
+### 5.1 ProofTrace tuple serialization
 
-## v0.4 — Verification semantics, worked mutation, and related systems
+In `ComputeChainHashV1`, fields are concatenated with raw NUL separators, and the tested function performs no input validation. The characterization used the distinct argument tuples `(source="source", workflow="flow\\0step")` and `(source="source\\0flow", workflow="step")`. They produced identical serialized bytes and the same SHA-256 chain hash:
 
-### A concrete integrity argument
+`de1b1a33f79a43e829f5f690c3b57fa560969900e0fe7c03ea5439851a4ba5c5`.
 
-The pinned CIC-Relay manifest orders six subtrees—source, build environment, inputs, artifact, validation, and audit—and hashes named leaves into a root. ProofTrace separately chains a workflow/source anchor with ordered step tuples containing names, module identifiers, and input/output digests. A verifier can recompute these commitments from supplied bytes and reject a changed leaf or reordered step.
+The test calculated both preimage byte strings from the pinned layout and checked that the production function returned the SHA-256 of those bytes. This establishes equal serialization, rather than suggesting a SHA-256 collision. An ordinary workflow-change control changed the hash.
 
-For example, changing one recorded step output while leaving the old chain root and signature untouched should fail recomputation or signature verification. That negative control tests integrity binding. It does not show that the recorded output was actually produced by the named module: a compromised executor could sign a false statement, and a verifier that trusts the same compromised key would still accept its authorship. Nor does a valid trace show that policy authorized the action unless the policy decision itself is bound and independently checked.
+The source-digest value in this control was deliberately not a valid Git SHA. Whether these values can enter an accepted ProofTrace through the actual constructors or verifier was not tested. Accepted-object reachability and whether tuple identity is security-relevant under the contract remain unknown.
 
-The current implementation thus supports a layered claim: hash consistency; linkage among declared steps; signer authenticity relative to a supplied trust root; and, only with additional evidence, semantic truth and authorization. These layers must not be collapsed into a single “verified” boolean in the research measures.
+### 5.2 Manifest version binding
 
-### Comparison with in-toto and attestation formats
+`VerificationManifest.Version` exists, but the tested `BuildVerificationRoot` function does not read it. Otherwise identical Version 1 and Version 2 manifests with the same `source_ref` produced the same root:
 
-The in-toto framework uses a signed layout to declare required supply-chain steps and functionaries, and signed link metadata to record each performed step. Its verifier checks whether the observed links satisfy the declared layout and key assignments ([Torres-Arias et al., USENIX Security 2019](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias)). This is close prior art for workflow-step provenance and verification. A meaningful comparison should test the same artifact history and threat assumptions through both verifiers, then report which missing step, wrong functionary, altered material, or invalid signature each detects.
+`1bcf248aa1766073bfd629d31545423acf7928fdb61fa15541d649f2a565e83c`.
 
-CIC's current manifest and ProofTrace should not be described as replacing in-toto. The manifest's six-part content commitment and the trace's execution chain are implementation-specific objects; their practical distinction must be shown against an explicit comparison protocol. Signed statement formats such as DSSE define an envelope/signature representation; they do not themselves define whether a particular workflow was authorized or whether an observation is true.
+Changing `source_ref` changed the root. Whether a downstream consumer validates or binds the version separately, and whether a version change can cause an unacceptable semantic reinterpretation, were not tested.
 
-### What existing code and test artifacts can establish
+### 5.3 Empty value and literal null marker
 
-The pinned source files establish the serialization and hash construction described above. Existing repository CI and conformance tests show that the stated test suite ran successfully at particular revisions. Without a frozen threat model, independent verifier, and adversarial corpus, they do not establish verifier completeness, resistance to compromised signing infrastructure, replay protection, freshness, or truth of observations.
+The pinned `LeafHash` substitutes `NullMarker` for an empty string; the literal marker follows the same byte encoding. Empty and literal-`∅` runtime-input values therefore produced the same root:
 
-The next evaluation should bind each threat to an oracle and artifact: byte substitution, omitted/reordered step, wrong source anchor, stale but valid signature, untrusted key, partial trace, and a truthful digest over a false observation. The final case is expected to pass a pure integrity check; correctly identifying that boundary is itself a test of the verifier's stated contract. CIR-04-C001 remains proposed.
+`0cf4262e814fb33eed2532e7a54d4e56e7fc7d61c4210507371c43f9a89402e6`.
 
-**References:** [CIC-Relay pinned ProofTrace](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go); [pinned verification manifest](https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go); [in-toto USENIX Security 2019 paper](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias); [in-toto specification](https://github.com/in-toto/specification/blob/master/in-toto-spec.md).
+An ordinary digest-value control changed the root. Whether empty and literal marker have distinct meanings in an accepted manifest contract, and whether a consumer relies on distinguishing them, remain unadjudicated.
 
+### 5.4 Execution record
 
-## v0.5 — Bounded serialization characterization at a pinned revision
+The pinned-source workflow at [run 49168934482](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482), job [151254949073](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482/job/151254949073), verified the exact Relay checkout and passed the existing package suites `./core/cabinet`, `./cmd/relay`, and `./pkg/merkle`, together with all three characterization tests and their positive controls. The same controls passed at [run 49169179991](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169179991).
 
-At CIC-Relay commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`, three bounded tests characterized the hash inputs without changing the CentralInfraCore repository:
+The final evidence HEAD also passed the [targeted pinned-control run 49169365405](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365405) and [Research integrity run 49169365421](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365421). The current manuscript HEAD's integrity CI is recorded at [run 49171983311](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49171983311).
 
-1. **ProofTrace tuple encoding.** `ComputeChainHashV1` concatenates source digest, workflow ID, and step fields with raw NUL separators. Two distinct raw argument tuples produced identical serialized bytes and chain hash in the function-level control. The test's source-digest value was intentionally not a valid Git SHA; accepted-object reachability was not tested.
-2. **Manifest version.** `BuildVerificationRoot` did not read the `Version` field: otherwise identical Version 1 and Version 2 manifests produced the same root. Whether a consumer validates version separately remains untested.
-3. **Empty-value marker.** An empty runtime-input value and literal `∅` produced the same root because the leaf encoder substitutes the marker for empty strings. The manifest contract's semantic distinction between those values remains unadjudicated.
+The first workflow attempt after introducing the test commands, [run 49168819534](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168819534), was cancelled while command selectors were being corrected. It produced no test result and is neither a failure nor a pass. An earlier local attempt did not run because Go was unavailable in that environment; the pinned CI runs are the executed evidence.
 
-The controls first ran in [CIR-04 pinned-source CI run 49168934482](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482) after verifying the exact Relay source pin. The final evidence HEAD also passed the [targeted pinned-control run 49169365405](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365405) and [Research integrity run 49169365421](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169365421). Each characterization included a positive control showing that an ordinary committed-field change changes the hash/root.
+The evidence record contains the exact procedure, observations, hashes, controls, and interpretation boundaries: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
 
-These observations establish behavior of the pinned functions, not a vulnerability. We did not demonstrate accepted-object reachability for the NUL tuple, downstream version confusion, or a contract violation caused by empty/marker aliasing. Accordingly, the security consequences of all three hypotheses remain open, CIR-04-C001 remains proposed, and no security assurance or claim promotion follows from these tests.
+## 6. Discussion
 
-Evidence details and exact reproduction controls: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
+The three controls show that a source-level hashing or serialization rule can have behaviors that are invisible if review stops at the presence of a hash or a version field. They do not show that those behaviors are exploitable or violate a consumer contract. The distinction matters: equal function-level roots are an observation about the tested function; a vulnerability requires an accepted path and an adverse consequence.
 
-## v0.6 revision note
+The results also clarify why “verification” should be decomposed. A verifier may correctly establish byte integrity and execution-step linkage while remaining unable to establish that the executor told the truth, that observation sources were reliable, or that an action was authorized. The expected behavior of a pure integrity check on a consistently hashed but false observation is not, by itself, a failure of that check. The contract must state which layer is responsible for that conclusion.
 
-Adds the final pinned-control and integrity CI references for the three bounded serialization characterizations. The results remain function-level observations; no security impact or claim promotion is asserted.
+A future comparison with in-toto or other attestation approaches should use the same artifact history, explicit trust assumptions, and an independently defined set of mutations. It should report each verifier's conclusions per claim dimension rather than treating a single pass/fail as a complete security judgment.
+
+## 7. Limitations
+
+This work is limited to source inspection and three bounded function-level characterizations at one pinned CIC-Relay revision. It did not perform an attack, evaluate a production service, or establish end-to-end object reachability for the tested ambiguous values. It did not test downstream version binding, consumer reliance on empty-versus-marker distinction, key compromise, replay protection, freshness, incomplete traces, or observation-source truth.
+
+The tests do not establish verifier completeness against an unstated threat model. The current trust assumptions, key custody, accepted object contracts, and authorization evidence need a more complete threat model and independent verification strategy. The related-work survey is preliminary and not systematic. The earlier local test attempt was blocked by the absence of Go; successful execution evidence comes from the pinned GitHub Actions runs.
+
+Accordingly, the three serialization hypotheses remain open as impact questions. No vulnerability, security impact, or security assurance has been demonstrated, and CIR-04-C001 remains proposed. There is no confirmatory result.
+
+## 8. Conclusion
+
+At the pinned CIC-Relay revision, the implementation contains a six-category Merkle verification manifest and a separately chained ProofTrace. Three executable controls characterized NUL-delimited tuple encoding, omission of the manifest version from the tested root function, and aliasing between an empty string and the literal null marker. Positive controls confirmed that ordinary committed-field changes altered the relevant digest or root.
+
+These observations are useful for defining the next contract-level tests, but they do not establish accepted-object reachability or security impact. The defensible conclusion is therefore limited: the tested functions exhibit the reported serialization behaviors under the stated inputs. The broader question—whether these behaviors affect a verifier's decision under accepted contracts and explicit trust assumptions—remains open.
+
+## References
+
+1. CIC-Relay, `proof_trace.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
+2. CIC-Relay, `manifest.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go
+3. Torres-Arias et al. “in-toto: Providing farm-to-table guarantees for bits and bytes.” USENIX Security 2019: https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
+4. in-toto specification: https://github.com/in-toto/specification/blob/master/in-toto-spec.md
+5. CIR-04-SERIALIZATION-CHARACTERIZATION-001, pinned-source characterization evidence at evidence HEAD `77d652fd5fca7213377074b07926a74b0b83afaa`: https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md
