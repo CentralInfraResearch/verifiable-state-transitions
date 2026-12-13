@@ -3,7 +3,7 @@
 **Version:** 0.1-draft  
 **Source pin:** CIC-Relay `42c1b2b510028ccc1e286071ff584c0ae639fa75`  
 **Claim:** `CIR-04-C001` remains `proposed`  
-**Execution:** no tests or attacks were run for this draft
+**Execution:** three bounded serialization characterization tests ran at the exact source pin; no production attack or claim validation was performed
 
 ## Scope and trust boundary
 
@@ -31,13 +31,13 @@ Separate adversaries who can (a) alter an object after a trusted anchor is fixed
 
 | Hypothesis | Source indication | Required check | Status |
 |---|---|---|---|
-| NUL-delimited tuple ambiguity | Earlier source review reports NUL separators and no explicit NUL rejection | Construct two distinct tuples and compare exact serialized bytes/hash inputs; first establish whether collision is possible | Unverified hypothesis; no exploit demonstrated |
-| Manifest version not root-bound | Earlier review reports `Version` is not read by `BuildVerificationRoot` | Verify exact source and decide whether version exclusion permits an unacceptable semantic reinterpretation | Source behavior reported; security consequence unverified |
-| Empty string vs literal `∅` marker | Earlier review reports empty values use a null marker | Verify exact encoding and whether distinct values collapse under the contract | Encoding behavior/impact requires source-level confirmation |
+| NUL-delimited tuple ambiguity | Pinned `ComputeChainHashV1` writes raw NUL separators and validates no inputs itself | Bounded control confirms two distinct raw tuples produce identical serialized bytes and hash | Function-level non-injective encoding observed; accepted-object reachability and security impact unresolved |
+| Manifest version not root-bound | Pinned `BuildVerificationRoot` does not read `VerificationManifest.Version` | Version 1 vs 2 root equality confirmed; inspect actual consumers and version contract | Root behavior observed; downstream validation and semantic impact unresolved |
+| Empty string vs literal `∅` marker | Pinned `LeafHash` substitutes `NullMarker` for empty values | Empty vs literal marker root equality confirmed; inspect field contract and consumers | Root behavior observed; semantic distinction and security impact unresolved |
 
 ## Evidence status and non-claims
 
-“Source-reviewed” means a statement was read from the pinned implementation or tests; it does not mean the proposed negative control was executed. The table’s controls are protocol proposals. No attack, exploit, test, or claim promotion occurred.
+The pinned implementation was source-reviewed and the three bounded characterization controls were executed in CI; see [CIR-04-SERIALIZATION-CHARACTERIZATION-001](../evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md). They confirm encoding/root behavior only. They are not end-to-end negative controls and do not demonstrate a security impact, accepted-object reachability, or vulnerability. No production attack or claim promotion occurred.
 
 Do not claim from these mechanisms alone that the trace is authentic, complete, fresh, authorized, faithfully executed, or a truthful observation. Do not claim scientific validation. CIR-04-C001 stays `proposed`.
 
