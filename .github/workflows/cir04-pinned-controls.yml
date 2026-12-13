@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/cir04-pinned-controls.yml"
       - "experiments/evidence/CIR-04-EXISTING-CONTROLS-001.md"
+      - "experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md"
       - "experiments/protocols/CIR-04-THREAT-MODEL.md"
       - "experiments/controls/serialization/**"
 
