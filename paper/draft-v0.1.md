@@ -5,7 +5,7 @@
 
 ## Abstract
 
-This proposal asks whether, under explicit trust assumptions, a verifier can check bindings among intent, state, decision, execution, and observation independently of the executor. The central methodological distinction is between artifact integrity and truth: a valid digest or signature can establish that bytes match a commitment under stated keys, but does not by itself establish that an observation is accurate or an action was authorized. The current record defines the question and falsification themes; it does not yet report a complete threat model or empirical verification results.
+This proposal asks whether, under explicit trust assumptions, a verifier can check bindings among intent, state, decision, execution, and observation independently of the executor. The central methodological distinction is between artifact integrity and truth: a valid digest or signature can establish that bytes match a commitment under stated keys, but does not by itself establish that an observation is accurate or an action was authorized. The draft threat model distinguishes the verification claims, and a bounded pinned-source test pass has characterized three serialization behaviors. No end-to-end security impact or complete security evaluation has been demonstrated.
 
 ## Research question
 
@@ -25,11 +25,11 @@ The listed prior-art seeds—in-toto, proof-carrying authorization, and attestat
 
 ## Evidence available
 
-CIR-04-C001 remains proposed, with no evidence or review references. This draft contains no measured attack or negative-control results and makes no security assurance claim.
+CIR-04-C001 remains proposed. The draft links the pinned-source controls and a bounded serialization characterization run. No attack or end-to-end negative-control result is reported, and no security assurance claim is made.
 
 ## Limitations and next work
 
-A verifier's success under a narrow test set does not prove completeness against an unstated threat model. The next step is to freeze the trust model and verification contract, then derive positive and negative controls before implementation results are examined.
+A verifier's success under a narrow test set does not prove completeness against an unstated threat model. The next step is to adjudicate whether the characterized inputs are reachable under accepted object contracts and whether omitted version binding or empty-marker equivalence changes a consumer decision. Any follow-up control must target that concrete contract; function-level hash equality alone does not establish impact.
 
 
 ## Source-survey addendum (v0.2 · 2026-12-13)
@@ -104,4 +104,4 @@ The controls ran in [CIR-04 pinned-source CI run 49168934482](https://github.com
 
 These observations establish behavior of the pinned functions, not a vulnerability. We did not demonstrate accepted-object reachability for the NUL tuple, downstream version confusion, or a contract violation caused by empty/marker aliasing. Accordingly, the security consequences of all three hypotheses remain open, CIR-04-C001 remains proposed, and no security assurance or claim promotion follows from these tests.
 
-Evidence details and exact reproduction controls: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/research/cir-04-threat-model/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
+Evidence details and exact reproduction controls: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/06155b0c35e02fe2080747a9cad85427d4bb3179/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
