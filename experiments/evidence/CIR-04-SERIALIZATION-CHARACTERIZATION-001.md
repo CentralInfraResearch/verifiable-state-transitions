@@ -32,6 +32,10 @@ The pinned workflow ran at [GitHub Actions run 49168934482](https://github.com/C
 
 All three characterization tests and their positive controls passed. They are expected-observation tests, not controls that are expected to fail. The earlier local attempt remains unsuccessful because Go was unavailable locally; the CI run is the executed evidence.
 
+## Execution-attempt history
+
+The first workflow attempt after introducing the test commands, [run 49168819534](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168819534), was cancelled while the command selectors were being corrected; it produced no test result and is not counted as a failure or pass. The corrected controls passed at runs [49168934482](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49168934482) and [49169179991](https://github.com/CentralInfraResearch/verifiable-state-transitions/actions/runs/49169179991). Both verify the same pinned Relay revision and run the same three characterization tests.
+
 ## Interpretation boundary
 
 The tests confirm three encoding/root-binding behaviors in the pinned functions. They do **not** by themselves confirm a vulnerability or any security impact. An impact claim would require a source-backed field contract, an accepted end-to-end object or consumer path, and a control showing an unacceptable outcome. None is established here.
