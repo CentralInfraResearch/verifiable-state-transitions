@@ -1,0 +1,22 @@
+// Package merkle characterization test, copied to the pinned Relay checkout by CI.
+package merkle
+
+import "testing"
+
+func TestCIR04ManifestVersionRootBindingCharacterization(t *testing.T) {
+	v1 := &VerificationManifest{Version: 1, Source: SourceFields{SourceRef: "source-a"}}
+	v2 := &VerificationManifest{Version: 2, Source: SourceFields{SourceRef: "source-a"}}
+
+	root1 := BuildVerificationRoot(v1)
+	root2 := BuildVerificationRoot(v2)
+	if root1 != root2 {
+		t.Fatalf("observed Version field unexpectedly changed the root: v1=%s v2=%s", root1, root2)
+	}
+
+	// Positive control: a field that is included in the root changes it.
+	changed := &VerificationManifest{Version: 1, Source: SourceFields{SourceRef: "source-b"}}
+	if root1 == BuildVerificationRoot(changed) {
+		t.Fatal("changing the committed source_ref did not alter the root")
+	}
+	t.Logf("Version 1 and 2 produced the same root: %s", root1)
+}

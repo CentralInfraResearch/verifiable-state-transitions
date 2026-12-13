@@ -1,0 +1,55 @@
+name: CIR-04 pinned Relay controls
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/cir04-pinned-controls.yml"
+      - "experiments/evidence/CIR-04-EXISTING-CONTROLS-001.md"
+      - "experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md"
+      - "experiments/protocols/CIR-04-THREAT-MODEL.md"
+      - "experiments/controls/serialization/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cir04-pinned-controls-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pinned-relay-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact proposed revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check out pinned CIC Relay source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: CentralInfraCore/CIC_Relay
+          ref: 42c1b2b510028ccc1e286071ff584c0ae639fa75
+          path: relay
+          persist-credentials: false
+
+      - name: Set up pinned Go toolchain
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: "1.26.12"
+          cache: false
+
+      - name: Verify source pin and stage characterization tests
+        run: |
+          test "$(git -C relay rev-parse HEAD)" = "42c1b2b510028ccc1e286071ff584c0ae639fa75"
+          cp experiments/controls/serialization/chain_nul_characterization.go.txt relay/core/cabinet/cir04_serialization_nul_test.go
+          cp experiments/controls/serialization/manifest_version_characterization.go.txt relay/pkg/merkle/cir04_serialization_version_test.go
+          cp experiments/controls/serialization/null_marker_characterization.go.txt relay/pkg/merkle/cir04_serialization_null_test.go
+
+      - name: Run existing package controls and bounded serialization tests
+        working-directory: relay
+        run: |
+          go test ./core/cabinet ./cmd/relay ./pkg/merkle -count=1
+          go test ./core/cabinet -run TestCIR04NULTupleSerializationCharacterization -count=1 -v
+          go test ./pkg/merkle -run "TestCIR04ManifestVersionRootBindingCharacterization|TestCIR04EmptyVsLiteralNullMarkerCharacterization" -count=1 -v
