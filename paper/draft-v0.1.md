@@ -114,6 +114,12 @@ The first workflow attempt after introducing the test commands, [run 49168819534
 
 The evidence record contains the exact procedure, observations, hashes, controls, and interpretation boundaries: [CIR-04-SERIALIZATION-CHARACTERIZATION-001](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md).
 
+## Historical evidence integration
+
+The retained 5 December 2026 acceptance record binds Relay, Engine and Oracle module revisions to run 47512320321 and artifact 15929551250. The offline verifier accepted complete evidence packages for two published schemas under both `CONFORMANT` and `DRIFT` verdicts, with positive and negative binding controls and ten verifier processes. `ACCEPTED` means that the evidence package passed the defined completeness and consistency checks; it does not mean that a `DRIFT` state is compliant or that execution/observation truth was independently established. The verifier is a separate process, but not an independent implementation or trust domain. Signatures, trust bundles, mappings and provider replies were partly synthetic; the result covers four mapped fields and no live OCI or external reproduction.
+
+The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-04-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
+
 ## 6. Discussion
 
 The three controls show that a source-level hashing or serialization rule can have behaviors that are invisible if review stops at the presence of a hash or a version field. They do not show that those behaviors are exploitable or violate a consumer contract. The distinction matters: equal function-level roots are an observation about the tested function; a vulnerability requires an accepted path and an adverse consequence.
@@ -135,12 +141,6 @@ Accordingly, the three serialization hypotheses remain open as impact questions.
 At the pinned CIC-Relay revision, the implementation contains a six-category Merkle verification manifest and a separately chained ProofTrace. Three executable controls characterized NUL-delimited tuple encoding, omission of the manifest version from the tested root function, and aliasing between an empty string and the literal null marker. Positive controls confirmed that ordinary committed-field changes altered the relevant digest or root.
 
 These observations are useful for defining the next contract-level tests, but they do not establish accepted-object reachability or security impact. The defensible conclusion is therefore limited: the tested functions exhibit the reported serialization behaviors under the stated inputs. The broader question—whether these behaviors affect a verifier's decision under accepted contracts and explicit trust assumptions—remains open.
-
-## Historical evidence integration
-
-The retained 5 December 2026 acceptance record binds Relay, Engine and Oracle module revisions to run 47512320321 and artifact 15929551250. The offline verifier accepted complete evidence packages for two published schemas under both `CONFORMANT` and `DRIFT` verdicts, with positive and negative binding controls and ten verifier processes. `ACCEPTED` means that the evidence package passed the defined completeness and consistency checks; it does not mean that a `DRIFT` state is compliant or that execution/observation truth was independently established. The verifier is a separate process, but not an independent implementation or trust domain. Signatures, trust bundles, mappings and provider replies were partly synthetic; the result covers four mapped fields and no live OCI or external reproduction.
-
-The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-04-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
 
 ## References
 

@@ -114,6 +114,12 @@ A tesztparancsok bevezetése utáni első workflow-próbálkozást a [4916881953
 
 A [CIR-04-SERIALIZATION-CHARACTERIZATION-001 evidenciarekord](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md) tartalmazza a pontos eljárást, megfigyeléseket, hash-eket, kontrollokat és értelmezési korlátokat.
 
+## Történeti evidencia integrálása
+
+A 2026. december 5-i megőrzött acceptance-rekord a Relay, Engine és Oracle modul revízióit a 47512320321 futáshoz és az 15929551250 artifacthoz köti. Az offline verifier két publikált sémához, `CONFORMANT` és `DRIFT` verdict mellett is elfogadta a teljes bizonyítékcsomagot; pozitív és negatív kötési kontrollok, valamint tíz verifier-processz szerepelt. Az `ACCEPTED` azt jelenti, hogy a csomag teljesítette a meghatározott teljességi és konzisztencia-ellenőrzéseket; nem azt, hogy a `DRIFT` állapot megfelel, vagy hogy a végrehajtás és megfigyelés igazságát függetlenül bizonyították. A verifier külön folyamat, de nem független implementáció vagy bizalmi tartomány. Az aláírások, trust bundle-ök, mappingek és szolgáltatói válaszok részben szintetikusak; az eredmény négy leképezett mezőre korlátozódik, élő OCI és külső reprodukció nélkül.
+
+A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-04-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
+
 ## 6. Diszkusszió
 
 A három kontroll azt mutatja, hogy forrásszintű hash- vagy szerializációs szabályok olyan viselkedést rejthetnek, amely nem látszik, ha a review csak a hash vagy verziómező meglétét ellenőrzi. Nem mutatják azonban, hogy a viselkedés kihasználható vagy sérti a fogyasztói kontraktust. A különbség fontos: azonos függvényszintű gyökerek a vizsgált függvényről szóló megfigyelések; sérülékenységhez elfogadott útvonal és káros következmény szükséges.
@@ -135,12 +141,6 @@ A három szerializációs hipotézis hatásvizsgálati kérdésként nyitva mara
 A rögzített CIC-Relay-revízió hat kategóriájú Merkle verifikációs manifestet és külön láncolt ProofTrace-t tartalmaz. Három végrehajtható kontroll karakterizálta a NUL-elválasztású tuple-kódolást, a manifestverzió kihagyását a tesztelt gyökérfüggvényből, valamint az üres karakterlánc és a szó szerinti null-marker összemosását. A pozitív kontrollok megerősítették, hogy a közönséges commitolt mezőváltozások módosították a digestet vagy gyökeret.
 
 E megfigyelések hasznos alapot adnak a következő, kontraktszintű tesztekhez, de nem igazolják az elfogadott objektumok elérhetőségét vagy a biztonsági hatást. A védhető következtetés korlátozott: a vizsgált függvények a megadott bemeneteken a jelentett szerializációs viselkedést mutatják. A tágabb kérdés — hogy ezek a viselkedések elfogadott kontraktusok és explicit bizalmi feltételek mellett befolyásolják-e a verifikátor döntését — nyitott.
-
-## Történeti evidencia integrálása
-
-A 2026. december 5-i megőrzött acceptance-rekord a Relay, Engine és Oracle modul revízióit a 47512320321 futáshoz és az 15929551250 artifacthoz köti. Az offline verifier két publikált sémához, `CONFORMANT` és `DRIFT` verdict mellett is elfogadta a teljes bizonyítékcsomagot; pozitív és negatív kötési kontrollok, valamint tíz verifier-processz szerepelt. Az `ACCEPTED` azt jelenti, hogy a csomag teljesítette a meghatározott teljességi és konzisztencia-ellenőrzéseket; nem azt, hogy a `DRIFT` állapot megfelel, vagy hogy a végrehajtás és megfigyelés igazságát függetlenül bizonyították. A verifier külön folyamat, de nem független implementáció vagy bizalmi tartomány. Az aláírások, trust bundle-ök, mappingek és szolgáltatói válaszok részben szintetikusak; az eredmény négy leképezett mezőre korlátozódik, élő OCI és külső reprodukció nélkül.
-
-A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-04-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
 
 ## Hivatkozások
 
