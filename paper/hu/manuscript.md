@@ -142,6 +142,16 @@ A rögzített CIC-Relay-revízió hat kategóriájú Merkle verifikációs manif
 
 E megfigyelések hasznos alapot adnak a következő, kontraktszintű tesztekhez, de nem igazolják az elfogadott objektumok elérhetőségét vagy a biztonsági hatást. A védhető következtetés korlátozott: a vizsgált függvények a megadott bemeneteken a jelentett szerializációs viselkedést mutatják. A tágabb kérdés — hogy ezek a viselkedések elfogadott kontraktusok és explicit bizalmi feltételek mellett befolyásolják-e a verifikátor döntését — nyitott.
 
+## Reprodukálhatóság
+
+Az integrált acceptance eredmény a Relay `c823610fde198107c350ee094e94859bb29671c7` forráscommithez, a `47512320321` WP4 workflow-futáshoz és a `15929551250` artifacthoz kötött. A workflow az Engine `109d3e2` és az Oracle-modul `a59e0fc` revízióját rögzíti. A közölt artifact-metaadat digestje `sha256:8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a`; a külső ZIP nyers bájtjainak független digestjét még nem számítottuk újra. A belső `SHA256SUMS` bejegyzéseket 606 taggal ellenőrizték, az evidencia-review szerint.
+
+A verifikátor külön offline folyamatként futott és a rendelkezésére bocsátott evidenciát ellenőrizte; nem futtatta újra függetlenül az evaluatort, és nem külön adminisztratív bizalmi tartományban működött. A tesztprovider determinisztikus stub volt, nem élő felhőszolgáltatás. Az acceptance kontrollok csak a rögzített integrációt és verifikátor-viselkedést támasztják alá a megadott kulcsok, szerződések és bemenetek mellett. Nem bizonyítják a végrehajtás vagy megfigyelés igazságát, a jogosultságot, a kulcskompromittálással szembeni ellenállást vagy a verifikátor általános teljességét.
+
+## Kiegészítő artifactok
+
+A reprodukciós csomagnak meg kell őriznie a workflow-definíciót, a pontos forrás- és függőség-pin-eket, a futás- és artifactazonosítókat, a pozitív/negatív esetleltárt, a verifikátor meghívását, a bizalmi gyökér feltételezéseit, valamint a letöltött ZIP és kibontott tagok nyers SHA-256 manifestjét. Az artifact megőrzési lejárata ismert; tartós, független archívum még nincs. Amíg a külső ZIP-et nem töltjük le és nem hasheljük újra függetlenül, a checksum mező UNKNOWN, a csomag pedig nem teljesen reprodukálható.
+
 ## Hivatkozások
 
 1. CIC-Relay, proof_trace.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
