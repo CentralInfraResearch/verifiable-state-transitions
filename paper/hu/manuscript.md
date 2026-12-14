@@ -39,6 +39,11 @@ Az RFC 9334 RATS-architektúrája külön kezeli az Attester által szolgáltato
 
 A lehetséges hozzájárulás tehát nem az elszámoltathatóság, attestáció, Merkle-evidencia vagy verifikálható végrehajtás feltalálása. Hanem egy korlátozott infrastruktúra-átmeneti kötési modell, amely külön megnevezi a szándékra, állapotra, döntésre, végrehajtásra és megfigyelésre vonatkozó állításokat, és minden kapcsolathoz rögzíti a verifier- és bizalmi feltételeket. A visszanyert WP4 acceptance artifact csak a tesztelt integrációs viselkedést igazolja a szintetikus bizalmi beállítás és a rögzített revíziók mellett; külső végrehajtási igazságot vagy független bizalmi tartományt nem bizonyít.
 
+
+### Gap-closure megállapítás: a hitelesített számítás biztonságosságára és helyességére már léteznek géppel ellenőrzött bizonyítások
+
+A formális előzmény erősebb, mint a hash-láncok puszta karakterizációja. Gregersen, Agarwal és Tassarotti Rocq/Iris rendszerben géppel ellenőrzött bizonyítást adnak egy olyan könyvtár biztonságosságára és helyességére, amely hitelesített adatszerkezeteket generál; az optimalizált implementációkat és a kézzel írt, illetve generált kód biztonságos összekapcsolását is vizsgálják (CCS 2025, [DOI 10.1145/3719027.3744801](https://doi.org/10.1145/3719027.3744801); [teljes cikk](https://simongregersen.com/papers/2025-authentikit.pdf)). A verifier garanciája ütközésálló hash-függvényeket és a cikk formális szemantikáját feltételezi; hitelesített műveletek bizonyítékának érvényességéről szól, nem arról, hogy egy külső infrastruktúra-művelet ténylegesen megtörtént-e, vagy a megfigyelés igaz-e. A PeerReview, az in-toto és az RATS eredményeivel együtt ez kizárja az általános, manipulációt jelző műveleti naplók, hitelesített átmenetek vagy aláírt evidencialáncok újdonságát. A fennmaradó, védhető hozzájárulás annak rögzített forrású karakterizációja, hogy a CIC Relay bizonyítékai mely állításokat támasztják alá explicit bizalmi feltételek mellett, és melyeket — különösen a végrehajtás és megfigyelés igazságát — nem képesek igazolni. Erősebb összehasonlító vagy végpontok közötti állításhoz külön verifier és illesztett fenyegetési modell szükséges.
+
 ## 3. Módszer és vizsgálati terv
 
 ### 3.1 Állítások és bizalmi határok
@@ -181,3 +186,5 @@ A visszanyert ZIP és a gépi [archívummanifest](../supplementary/CIR-04-WP4-ac
 - IETF RATS Working Group. (2023). Remote ATtestation procedureS (RATS) Architecture. RFC 9334. https://doi.org/10.17487/RFC9334.
 - Braun, B., et al. (2013). Verifying computations with state. *Proceedings of SOSP 2013*, 341–357. https://doi.org/10.1145/2517349.2522733.
 - Lochbihler, A., & Marić, F. (2020). Authenticated Data Structures as Functors in Isabelle/HOL. *FMBC 2020*, Article 6. https://doi.org/10.4230/OASIcs.FMBC.2020.6.
+- Gregersen, S. O., Agarwal, C., & Tassarotti, J. (2025). Logical Relations for Formally Verified Authenticated Data Structures. *Proceedings of ACM CCS 2025*. https://doi.org/10.1145/3719027.3744801.
+
