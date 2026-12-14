@@ -232,5 +232,6 @@
       "followed": "SLSA provenance and RATS evidence/appraisal/relying-party model.",
       "relation": "supply-chain provenance and remote-attestation trust boundaries"
     }
-  ]
+  ],
+  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic."
 }
