@@ -157,7 +157,7 @@ A reprodukciós csomagnak meg kell őriznie a workflow-definíciót, a pontos fo
 1. CIC-Relay, proof_trace.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
 2. CIC-Relay, manifest.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go
 3. Torres-Arias és mtsai. “in-toto: Providing farm-to-table guarantees for bits and bytes.” USENIX Security 2019 — https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
-4. in-toto specifikáció (rögzített verzió) — https://github.com/in-toto/specification/blob/v1.3.0/in-toto-spec.md
+4. in-toto specifikáció (rögzített verzió) — https://github.com/in-toto/specification/blob/v1.0/in-toto-spec.md
 5. CIR-04-SERIALIZATION-CHARACTERIZATION-001, forrás-revízióhoz kötött evidencia a 77d652fd5fca7213377074b07926a74b0b83afaa evidencia-HEAD-en — https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md
 6. WP4 baseline README, a rögzített cic-factory `4c0f4763c92ec74353e8eaa75cf6883f7b2b6946` commiton — https://github.com/CentralInfraCore/cic-factory/blob/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/poc-baseline-2026-12-05/README.md
 7. WP4 futási provenance és CI artifact-index, ugyanazon rögzített baseline commiton — https://github.com/CentralInfraCore/cic-factory/tree/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/poc-baseline-2026-12-05/evidence
