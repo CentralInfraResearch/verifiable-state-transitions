@@ -142,6 +142,16 @@ At the pinned CIC-Relay revision, the implementation contains a six-category Mer
 
 These observations are useful for defining the next contract-level tests, but they do not establish accepted-object reachability or security impact. The defensible conclusion is therefore limited: the tested functions exhibit the reported serialization behaviors under the stated inputs. The broader question—whether these behaviors affect a verifier's decision under accepted contracts and explicit trust assumptions—remains open.
 
+## Reproducibility
+
+The integrated acceptance result is pinned to Relay source commit `c823610fde198107c350ee094e94859bb29671c7`, WP4 workflow run `47512320321`, and artifact `15929551250`. The workflow pins Engine `109d3e2` and the Oracle module `a59e0fc`. The reported artifact metadata digest is `sha256:8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a`; an independent raw-byte digest of the outer ZIP has not yet been recomputed. The internal `SHA256SUMS` entries were checked against 606 members, as recorded in the evidence review.
+
+The verifier ran as a separate offline process and checked supplied evidence; it did not independently rerun the evaluator or operate in a separate administrative trust domain. The test provider was deterministic/stubbed rather than a live cloud service. The acceptance controls support only the pinned integration and verifier behavior under its supplied keys, contracts, and inputs. They do not prove execution truth, observation truth, authorization, key-compromise resistance, or general verifier completeness.
+
+## Supplementary Artifacts
+
+The reproducibility bundle must preserve the workflow definition, exact source and dependency pins, run and artifact identifiers, positive and negative case inventory, verifier invocation, trust-root assumptions, and a raw SHA-256 manifest for the downloaded ZIP and extracted members. The artifact currently has a documented retention expiry; a durable independent archive has not been established. Until the outer ZIP is downloaded and hashed independently, that checksum field remains UNKNOWN and the package is not fully reproducible.
+
 ## References
 
 1. CIC-Relay, `proof_trace.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
