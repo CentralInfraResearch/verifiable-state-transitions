@@ -1,6 +1,6 @@
 # Verifiable Semantic State Transitions: Claims, Trust Boundaries, and Pinned-Source Characterization
 
-**CIR-04 · Manuscript v0.10 · 2026-12-14**  
+**CIR-04 · Manuscript v0.11 · 2026-12-14**  
 **Research claim:** CIR-04-C001 — proposed  
 **Security impact:** not established  
 **Review status:** draft; not peer reviewed
@@ -116,7 +116,7 @@ The evidence record contains the exact procedure, observations, hashes, controls
 
 ## Historical evidence integration
 
-The retained 5 December 2026 acceptance record binds Relay, Engine and Oracle module revisions to run 47512320321 and artifact 15929551250. The offline verifier accepted complete evidence packages for two published schemas under both `CONFORMANT` and `DRIFT` verdicts, with positive and negative binding controls and ten verifier processes. `ACCEPTED` means that the evidence package passed the defined completeness and consistency checks; it does not mean that a `DRIFT` state is compliant or that execution/observation truth was independently established. The verifier is a separate process, but not an independent implementation or trust domain. Signatures, trust bundles, mappings and provider replies were partly synthetic; the result covers four mapped fields and no live OCI or external reproduction.
+The retained 5 December 2026 WP4 acceptance record binds Relay source `c823610fde198107c350ee094e94859bb29671c7`, Engine `109d3e2b57b7b21bef3c5e29e2f2335e422b9860`, Oracle module `a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3`, run `47512320321`, and artifact `15929551250`. It reports complete evidence packages for two published schemas under both `CONFORMANT` and `DRIFT` verdicts, positive and negative binding controls, and ten offline verifier process executions. The WP4 workflow generated object, receipt, and element-evidence inputs using a Python reference implementation, then byte-compared them with linked Forms output; it did not generate those inputs exclusively through the Forms plus Go path end-to-end. `ACCEPTED` means that the package passed the defined completeness and consistency checks; it does not mean a `DRIFT` state is compliant or that execution/observation truth was independently established. The verifier is a separate process, but not an independent implementation or administrative trust domain. Signatures, trust bundles, mappings, and provider replies were partly synthetic; the result covers four mapped fields and no live OCI or external reproduction. The milestone YAML has `signature: null`: its owner-attributed acceptance statement is not a separately authenticated payload.
 
 The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-04-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
 
@@ -144,7 +144,7 @@ These observations are useful for defining the next contract-level tests, but th
 
 ## Reproducibility
 
-The integrated acceptance result is pinned to Relay source commit `c823610fde198107c350ee094e94859bb29671c7`, WP4 workflow run `47512320321`, and artifact `15929551250`. The workflow pins Engine `109d3e2` and the Oracle module `a59e0fc`. The reported artifact metadata digest is `sha256:8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a`; an independent raw-byte digest of the outer ZIP has not yet been recomputed. The internal `SHA256SUMS` entries were checked against 606 members, as recorded in the evidence review.
+The integrated WP4 acceptance result is pinned to Relay source commit `c823610fde198107c350ee094e94859bb29671c7`, run `47512320321`, and artifact `15929551250`. Engine and Oracle pins are recorded in the pinned provenance file. The pinned run index records artifact SHA-256 `8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a` as the raw-byte digest; this review has not independently downloaded and recomputed the outer ZIP digest. The internal `SHA256SUMS` entries were checked against 606 members in the prior evidence review. The separate function-level serialization controls use Relay revision `42c1b2b510028ccc1e286071ff584c0ae639fa75`; that is not the WP4 acceptance source revision. The pinned milestone record has `signature: null`, so its owner-attributed statement is recorded but not cryptographically authenticated as a standalone payload.
 
 The verifier ran as a separate offline process and checked supplied evidence; it did not independently rerun the evaluator or operate in a separate administrative trust domain. The test provider was deterministic/stubbed rather than a live cloud service. The acceptance controls support only the pinned integration and verifier behavior under its supplied keys, contracts, and inputs. They do not prove execution truth, observation truth, authorization, key-compromise resistance, or general verifier completeness.
 
@@ -157,5 +157,5 @@ The reproducibility bundle must preserve the workflow definition, exact source a
 1. CIC-Relay, `proof_trace.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
 2. CIC-Relay, `manifest.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go
 3. Torres-Arias et al. “in-toto: Providing farm-to-table guarantees for bits and bytes.” USENIX Security 2019: https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
-4. in-toto specification: https://github.com/in-toto/specification/blob/master/in-toto-spec.md
+4. in-toto specification (versioned release): https://github.com/in-toto/specification/blob/v1.3.0/in-toto-spec.md
 5. CIR-04-SERIALIZATION-CHARACTERIZATION-001, pinned-source characterization evidence at evidence HEAD `77d652fd5fca7213377074b07926a74b0b83afaa`: https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md
