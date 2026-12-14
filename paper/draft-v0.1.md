@@ -157,5 +157,5 @@ The reproducibility bundle must preserve the workflow definition, exact source a
 1. CIC-Relay, `proof_trace.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
 2. CIC-Relay, `manifest.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go
 3. Torres-Arias et al. “in-toto: Providing farm-to-table guarantees for bits and bytes.” USENIX Security 2019: https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
-4. in-toto specification (versioned release): https://github.com/in-toto/specification/blob/v1.3.0/in-toto-spec.md
+4. in-toto specification (versioned release): https://github.com/in-toto/specification/blob/v1.0/in-toto-spec.md
 5. CIR-04-SERIALIZATION-CHARACTERIZATION-001, pinned-source characterization evidence at evidence HEAD `77d652fd5fca7213377074b07926a74b0b83afaa`: https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md
