@@ -1,6 +1,6 @@
 # Verifiable Semantic State Transitions: Claims, Trust Boundaries, and Pinned-Source Characterization
 
-**CIR-04 · Manuscript v0.7 · 2026-12-13**  
+**CIR-04 · Manuscript v0.8 · 2026-12-14**  
 **Research claim:** CIR-04-C001 — proposed  
 **Security impact:** not established  
 **Review status:** draft; not peer reviewed
@@ -15,9 +15,9 @@ The paper describes the relevant data structures at pinned CIC-Relay revision `4
 
 Software execution evidence is useful only when its claims and trust assumptions are explicit. A chain of hashes can make changes detectable relative to committed bytes, while a signature can authenticate a statement relative to a key and trust root. Neither mechanism alone establishes the semantic truth of the statement, the trustworthiness of the observation source, or the authorization of the action being described.
 
-CIR-04 studies this boundary in the context of CIC's ProofTrace and verification-manifest structures. The research question is:
+CIR-04 currently characterizes only three serialization/root-construction functions in CIC's ProofTrace and verification-manifest implementation. The broader intent–state–decision–execution–observation chain is a long-term research motivation, not the scope of the present empirical result. The bounded question is:
 
-> Under explicit trust assumptions, can a verifier check the binding of intent, state, decision, execution, and observation independently of the executor?
+> At the pinned CIC-Relay revision, what equalities and field-binding behaviors do the selected functions exhibit under controlled inputs, and which trust or contract assumptions remain untested?
 
 The question is intentionally broader than whether a digest recomputes or a signature verifies. A meaningful answer must state which object relationships are checked, which keys and roots are trusted, what is supplied to an offline verifier, and what conclusions remain outside the proof.
 
@@ -46,13 +46,25 @@ The analysis treats the following as distinct verification claims:
 
 The first two can be characterized by recomputation and controlled byte/field mutations. Signer authenticity additionally depends on trust-root and key-custody assumptions. Authorization, execution truth, and observation truth require evidence beyond hash consistency. The study therefore does not collapse these dimensions into a single “verified” outcome.
 
-### 3.2 Bounded characterization method
+For this paper, an **independent verifier** would be a separately implemented verification path that does not call the executor’s serialization or hashing helpers, independently obtains the exact object bytes and trust-root inputs, and runs in a separately controlled process. Administrative independence (separate operators, credentials, and infrastructure) is a stronger, distinct property. The present CI overlays are not an independent verifier by this definition: they invoke the function under test in the same pinned source tree. No independent-verifier result is claimed.
+
+### 3.2 Per-control threat and trust assumptions
+
+| Control | Attacker-controlled input in the test | Trusted for this characterization | Not exercised |
+|---|---|---|---|
+| ProofTrace tuple alias | The two function arguments, including embedded NUL bytes | Pinned function source, test harness, SHA-256 implementation | Constructor/schema acceptance, authenticated object path, consumer impact |
+| Manifest version omission | `Version` field while other manifest fields are held constant | Pinned root-builder source and harness | Downstream version validation, accepted signed manifest, policy reinterpretation |
+| Empty/null-marker alias | Runtime input string (`""` or literal `∅`) | Pinned leaf/root functions and harness | Schema acceptance, consumer dependence on distinction, end-to-end consequence |
+
+The tests assume the pinned program and harness execute as reported and that SHA-256 behaves as specified; they do not model a compromised runner or key. In each case the test can choose the ambiguous input directly, but it does not establish that an external actor can submit that input to an accepted production object.
+
+### 3.3 Bounded characterization method
 
 Three controls were run against an ephemeral checkout of the exact CIC-Relay source pin. The workflow verified the checkout SHA, copied three test sources into that temporary checkout, and ran them with the existing package suites. The copied tests were untracked CI-only overlays; no file or commit in CentralInfraCore/CIC_Relay was changed.
 
 Each characterization included a positive control in which an ordinary, non-ambiguous committed value changed the relevant hash or root. The tests exercise function-level behavior. They do not submit an object to a production service, exercise an external target, or establish that a higher-level contract accepts every test value.
 
-### 3.3 Interpretation rule
+### 3.4 Interpretation rule
 
 A matching serialization or root is reported as an implementation observation only. To establish a security consequence, further evidence would need to show that the relevant values are accepted under the object contract, reach a consumer, and cause an unacceptable decision or outcome. Where that path is untested, reachability and impact remain unknown.
 
@@ -114,7 +126,7 @@ A future comparison with in-toto or other attestation approaches should use the 
 
 This work is limited to source inspection and three bounded function-level characterizations at one pinned CIC-Relay revision. It did not perform an attack, evaluate a production service, or establish end-to-end object reachability for the tested ambiguous values. It did not test downstream version binding, consumer reliance on empty-versus-marker distinction, key compromise, replay protection, freshness, incomplete traces, or observation-source truth.
 
-The tests do not establish verifier completeness against an unstated threat model. The current trust assumptions, key custody, accepted object contracts, and authorization evidence need a more complete threat model and independent verification strategy. The related-work survey is preliminary and not systematic. The earlier local test attempt was blocked by the absence of Go; successful execution evidence comes from the pinned GitHub Actions runs.
+The tests do not establish verifier completeness against an unstated threat model. The current trust assumptions, key custody, accepted object contracts, and authorization evidence need a more complete threat model and independent verification strategy. The related-work survey is preliminary and not systematic. No same-artifact, same-threat-model comparison with in-toto or another attestation verifier has been executed. The earlier local test attempt was blocked by the absence of Go; successful execution evidence comes from the pinned GitHub Actions runs.
 
 Accordingly, the three serialization hypotheses remain open as impact questions. No vulnerability, security impact, or security assurance has been demonstrated, and CIR-04-C001 remains proposed. There is no confirmatory result.
 

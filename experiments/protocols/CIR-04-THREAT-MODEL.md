@@ -1,6 +1,6 @@
 # CIR-04 — Threat Model and Claim–Evidence Matrix
 
-**Version:** 0.1-draft  
+**Version:** 0.2-draft  
 **Source pin:** CIC-Relay `42c1b2b510028ccc1e286071ff584c0ae639fa75`  
 **Claim:** `CIR-04-C001` remains `proposed`  
 **Execution:** three bounded serialization characterization tests ran at the exact source pin; no production attack or claim validation was performed
@@ -8,6 +8,12 @@
 ## Scope and trust boundary
 
 The reviewed implementation has three relevant parts: ProofTrace commits supplied source/workflow/ordered-step values into a chain hash; the build manifest combines six labeled Merkle subtrees; and the verifier recomputes selected hashes and structural relations. These mechanisms establish consistency of supplied values relative to a trusted reference. They do not automatically establish that the values are authentic, complete, fresh, authorized, or true.
+
+## Verifier independence and test trust boundary
+
+For this project, an implementation-independent verifier is a separately coded path that does not reuse the producer/executor's serialization, root-building, or validation helpers. It must independently obtain the exact object bytes and trust-root inputs. Process isolation is required for a proposed experimental comparison; separate administrative operators, credentials, and infrastructure are reported as a stronger trust-domain property, not inferred from code separation. The current three CI characterization overlays are not independent verifiers.
+
+The characterization attacker may choose the direct function inputs listed per control, including delimiter or marker values. The test trusts the pinned source tree, CI harness, and cryptographic primitive implementation. It does not grant the attacker control of the runner, trust root, private keys, or downstream consumer, and does not establish that direct inputs are accepted by higher-level contracts.
 
 ## Claim-to-verification matrix
 
