@@ -2,7 +2,7 @@
   "schema": "cir-literature-review-records/v1",
   "topic": "CIR-04",
   "phase": "CIR-LITERATURE-REVIEW-001",
-  "manuscript_version": "v0.13",
+  "manuscript_version": "v0.14",
   "baseline_commit": "46c27111",
   "baseline_files": {
     "english": {
@@ -202,6 +202,41 @@
       ],
       "relation_to_CIR": "Prior formal Merkle/authenticated evidence.",
       "novelty_effect": "Narrows any claim to novel authenticated evidence structure."
+    },
+    {
+      "authors": [
+        "Simon Oddershede Gregersen",
+        "Chaitanya Agarwal",
+        "Joseph Tassarotti"
+      ],
+      "title": "Logical Relations for Formally Verified Authenticated Data Structures",
+      "year": 2025,
+      "venue": "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security",
+      "doi": "10.1145/3719027.3744801",
+      "url": "https://doi.org/10.1145/3719027.3744801",
+      "access_level": "full_text_read",
+      "access_url": "https://simongregersen.com/papers/2025-authentikit.pdf",
+      "sections_pages_reviewed": [
+        "abstract",
+        "§1",
+        "formal model and proof sections",
+        "limitations/assumptions"
+      ],
+      "research_question": "How can security and correctness of automatically generated authenticated data structures be established?",
+      "formal_model": "Relational separation logic/type abstraction semantics for collision-resistant hashes; prover/verifier and ideal semantics; mechanized in Rocq using Iris.",
+      "methodology": "Mechanized formal proof, correctness of optimizations, and sound linking of handwritten and generated implementations.",
+      "population": "Formal library and implementations; no infrastructure deployment population.",
+      "results": "Proves security/correctness properties conditional on formal model and collision resistance.",
+      "validity_conditions": [
+        "Collision-resistant hash assumption",
+        "Program and verifier behavior conform to the formal semantics"
+      ],
+      "limitations": [
+        "Authenticated operation outputs do not prove external execution or observation truth",
+        "Not an infrastructure-specific threat model or deployment evaluation"
+      ],
+      "relation_to_CIR": "Strong prior for cryptographic authenticated computation and verifier correctness; bounds generic Relay proof-chain claims.",
+      "novelty_effect": "Rules out novelty of authenticated-data-structure proofs and generic verifiable computation; leaves system-specific evidence-claim boundaries as characterization."
     }
   ],
   "comparative_axes": [
@@ -214,7 +249,8 @@
   "limitations": [
     "Targeted narrative and citation-chained search, not systematic; no exhaustive standards/security survey.",
     "Citation chasing was selective, not exhaustive.",
-    "Access status is stated per record; inaccessible full text was not inferred from abstract."
+    "Access status is stated per record; inaccessible full text was not inferred from abstract.",
+    "This targeted gap-closure pass is selective, not systematic or exhaustive; forward citation chasing and full-text access remain incomplete where recorded."
   ],
   "claim_status": "proposed",
   "experiments_started": false,
@@ -233,5 +269,21 @@
       "relation": "supply-chain provenance and remote-attestation trust boundaries"
     }
   ],
-  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic."
+  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic.",
+  "gap_closure": {
+    "scope": "Targeted literature gap closure only; this does not repeat the prior search and is not systematic or exhaustive.",
+    "high_impact_findings": [
+      "PeerReview, in-toto, RATS and mechanized authenticated-data-structure proofs establish extensive prior art for accountability, attestation and authenticated computation.",
+      "Remaining contribution is bounded characterization of which Relay claims are supported under explicit trust assumptions."
+    ],
+    "manuscript_impact": "Remove broad priority/firstness implications; retain only a precise, source-pinned question distinct in unit, semantics and evaluation outcome.",
+    "closure_criteria": [
+      "Complete direct construct/definition comparison against closest prior models",
+      "Record access level for every cited source and do not infer unavailable full text",
+      "Independent critical review of source interpretation",
+      "Keep new empirical work and original claims separate"
+    ],
+    "external_collaboration": "Independent verifier/security reviewer needed for any comparative claim.",
+    "status": "targeted_gap_findings_integrated; literature closure not claimed"
+  }
 }
