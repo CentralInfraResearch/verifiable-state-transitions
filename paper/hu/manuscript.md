@@ -1,6 +1,6 @@
 # Verifikálható szemantikai állapotátmenetek: állítások, bizalmi határok és rögzített forrás karakterizációja
 
-**CIR-04 · Munkakézirat v0.11 · 2026-12-14**  
+**CIR-04 · Munkakézirat v0.12 · 2026-12-14**  
 **Kutatási állítás:** CIR-04-C001 — proposed  
 **Biztonsági hatás:** nincs megállapítva  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
@@ -144,13 +144,13 @@ E megfigyelések hasznos alapot adnak a következő, kontraktszintű tesztekhez,
 
 ## Reprodukálhatóság
 
-Az integrált WP4 acceptance eredmény a Relay `c823610fde198107c350ee094e94859bb29671c7` forráscommithez, a `47512320321` futáshoz és az `15929551250` artifacthoz kötött. Az Engine- és Oracle-pin a rögzített provenance-fájlban szerepel. A rögzített futásindex az artifact SHA-256 értékét `8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a` formában, nyersbájt-digestként rögzíti; ebben a review-ban a külső ZIP-et nem töltöttük le és nem hasheltük újra. A belső `SHA256SUMS` bejegyzéseket egy korábbi evidencia-review 606 tagra ellenőrizte. A külön függvényszintű szerializációs kontrollok Relay-revíziója `42c1b2b510028ccc1e286071ff584c0ae639fa75`; ez nem a WP4 acceptance forrásrevíziója. A rögzített milestone-rekordban `signature: null` szerepel, ezért az abban rögzített, tulajdonosnak tulajdonított állítás önálló payloadként nincs kriptográfiailag hitelesítve.
+Az integrált WP4 acceptance a Relay `c823610fde198107c350ee094e94859bb29671c7`, az Engine `109d3e2b57b7b21bef3c5e29e2f2335e422b9860`, az Oracle-modul `a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3`, a `47512320321` futás és az `15929551250` artifact alapján van rögzítve. A visszanyert, 8 664 010 bájtos ZIP 607 bejegyzést tartalmaz; a belső `SHA256SUMS` által felsorolt mind a 606 fájl digestjét újraszámoltuk a ZIP-ből, és egyeztek. A külső nyers ZIP SHA-256 értékét is újraszámoltuk, és egyezett a szolgáltató által közölt `8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a` értékkel. Ezek az ellenőrzések a visszanyert bájtok integritását támasztják alá, nem a futás igazságát vagy független aláírást. A külön függvényszintű szerializációs kontrollok Relay-revíziója `42c1b2b510028ccc1e286071ff584c0ae639fa75`; ez nem a WP4 forrásrevíziója. A milestone `signature: null`, ezért a tulajdonosnak tulajdonított állítás nincs függetlenül hitelesítve.
 
 A verifikátor külön offline folyamatként futott és a rendelkezésére bocsátott evidenciát ellenőrizte; nem futtatta újra függetlenül az evaluatort, és nem külön adminisztratív bizalmi tartományban működött. A tesztprovider determinisztikus stub volt, nem élő felhőszolgáltatás. Az acceptance kontrollok csak a rögzített integrációt és verifikátor-viselkedést támasztják alá a megadott kulcsok, szerződések és bemenetek mellett. Nem bizonyítják a végrehajtás vagy megfigyelés igazságát, a jogosultságot, a kulcskompromittálással szembeni ellenállást vagy a verifikátor általános teljességét.
 
 ## Kiegészítő artifactok
 
-A reprodukciós csomagnak meg kell őriznie a workflow-definíciót, a pontos forrás- és függőség-pin-eket, a futás- és artifactazonosítókat, a pozitív/negatív esetleltárt, a verifikátor meghívását, a bizalmi gyökér feltételezéseit, valamint a letöltött ZIP és kibontott tagok nyers SHA-256 manifestjét. Az artifact megőrzési lejárata ismert; tartós, független archívum még nincs. Amíg a külső ZIP-et nem töltjük le és nem hasheljük újra függetlenül, a checksum mező UNKNOWN, a csomag pedig nem teljesen reprodukálható.
+A visszanyert ZIP és a gépi [archívummanifest](../supplementary/CIR-04-WP4-acceptance-archive-manifest.json) tartalmazza a futás- és artifactazonosítókat, a három forráspint, a külső ZIP-digestet, a 607 bejegyzést és a 606/606 belső SHA-256 ellenőrzést. A bináris archívum nincs ebben a repositoryban, és nem állítunk külső, változtathatatlan letétet. Az archívum ellenőrzésekor nem futtattunk binárist.
 
 ## Hivatkozások
 
