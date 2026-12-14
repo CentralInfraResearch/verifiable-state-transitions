@@ -39,6 +39,11 @@ RFC 9334’s RATS architecture separates an Attester’s Evidence, a Verifier’
 
 Thus the candidate contribution is not the invention of accountability, attestations, Merkle evidence, or verifiable execution. It is a bounded binding model for infrastructure transitions that separately names intent, state, decision, execution, and observation claims and states which verifier and trust assumptions support each link. The recovered WP4 acceptance artifact establishes only the tested integration behavior under its synthetic trust setup and pinned revisions; it does not establish external execution truth or independent trust-domain operation.
 
+
+### Gap-closure finding: authenticated computation already has mechanized security and correctness proofs
+
+The formal prior art is stronger than hash-chain characterization alone. Gregersen, Agarwal, and Tassarotti give a mechanized Rocq/Iris proof of security and correctness for a library that generates authenticated data structures, including optimized implementations and sound links between handwritten and generated code (CCS 2025, [DOI 10.1145/3719027.3744801](https://doi.org/10.1145/3719027.3744801); [full paper](https://simongregersen.com/papers/2025-authentikit.pdf)). Its verifier guarantee is conditional on collision-resistant hashes and the paper's formal semantics; it concerns proof validity for authenticated operations, not whether an external infrastructure action truly occurred or whether its observation was honest. Together with PeerReview, in-toto, and RATS, this rules out novelty for generic tamper-evident action records, authenticated transitions, or signed evidence chains. The remaining defensible contribution is a source-pinned characterization of which claims the CIC Relay evidence actually supports under explicit trust assumptions—and which claims (notably execution and observation truth) it cannot establish. Any stronger comparative or end-to-end claim requires a separate verifier and matched threat model.
+
 ## 3. Method and design
 
 ### 3.1 Claims and trust boundaries
@@ -178,3 +183,5 @@ The recovered ZIP and its machine-readable [archive manifest](supplementary/CIR-
 - IETF RATS Working Group. (2023). Remote ATtestation procedureS (RATS) Architecture. RFC 9334. https://doi.org/10.17487/RFC9334.
 - Braun, B., et al. (2013). Verifying computations with state. *Proceedings of SOSP 2013*, 341–357. https://doi.org/10.1145/2517349.2522733.
 - Lochbihler, A., & Marić, F. (2020). Authenticated Data Structures as Functors in Isabelle/HOL. *FMBC 2020*, Article 6. https://doi.org/10.4230/OASIcs.FMBC.2020.6.
+- Gregersen, S. O., Agarwal, C., & Tassarotti, J. (2025). Logical Relations for Formally Verified Authenticated Data Structures. *Proceedings of ACM CCS 2025*. https://doi.org/10.1145/3719027.3744801.
+
