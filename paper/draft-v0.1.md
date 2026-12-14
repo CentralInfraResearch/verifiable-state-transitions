@@ -1,6 +1,6 @@
 # Verifiable Semantic State Transitions: Claims, Trust Boundaries, and Pinned-Source Characterization
 
-**CIR-04 · Manuscript v0.8 · 2026-12-14**  
+**CIR-04 · Manuscript v0.10 · 2026-12-14**  
 **Research claim:** CIR-04-C001 — proposed  
 **Security impact:** not established  
 **Review status:** draft; not peer reviewed
