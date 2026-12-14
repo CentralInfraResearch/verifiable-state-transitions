@@ -1,0 +1,94 @@
+{
+  "schema": "cir-historical-evidence-dossier/1",
+  "as_of": "2026-12-14",
+  "topic": "CIR-04",
+  "claim_id": "CIR-04-C001",
+  "claim_relation": "partial",
+  "claim_scope": "The claim remains proposed. Relations below are item-specific; this aggregate relation does not promote or settle the claim.",
+  "evidence_family": "C4-WP4-full-acceptance",
+  "original_purpose": "Integrated offline acceptance of an evidence chain linking pinned intent, state, evaluation, execution and observation under an explicit synthetic trust setup.",
+  "scope": "Two published schemas × CONFORMANT/DRIFT verdicts; four mapped fields; pinned Engine and Oracle WASM; 10 offline verifier processes.",
+  "measurement_unit": "acceptance scenario, positive/negative control, offline verifier process",
+  "metrics": {
+    "run_id": "47512320321",
+    "artifact_id": "15929551250",
+    "artifact_sha256_prefix": "8421b9",
+    "schema_cases": 2,
+    "verdicts_per_schema": 2,
+    "verifier_processes": 10,
+    "mapped_fields": 4
+  },
+  "sources": [
+    {
+      "id": "C4-FULL-ACCEPTANCE",
+      "repository": "CentralInfraCore/cic-factory",
+      "commit": "4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
+      "path": "docs/milestones/2026-12-05-full-acceptance.md and retained package",
+      "url": "https://github.com/CentralInfraCore/cic-factory/tree/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
+      "family": "C4-WP4-full-acceptance",
+      "role": "run record, package manifest and CI artifact provenance",
+      "raw_sha256": "UNKNOWN:only truncated prefix retained in current reconstruction",
+      "relation": "partial"
+    },
+    {
+      "id": "C4-RELAY",
+      "repository": "CentralInfraCore/CIC_Relay",
+      "commit": "42c1b2b510028ccc1e286071ff584c0ae639fa75",
+      "path": "WP4 Relay implementation and acceptance controls",
+      "url": "https://github.com/CentralInfraCore/CIC_Relay/tree/42c1b2b510028ccc1e286071ff584c0ae639fa75",
+      "family": "C4-WP4-full-acceptance",
+      "role": "proof-chain and offline verifier behavior",
+      "raw_sha256": "UNKNOWN:not rehashed in this pass",
+      "relation": "partial"
+    },
+    {
+      "id": "C4-ENGINE",
+      "repository": "CentralInfraCore/cic-primitive-engine",
+      "commit": "109d3e2b57b7b21bef3c5e29e2f2335e422b9860",
+      "path": "pinned Engine implementation",
+      "url": "https://github.com/CentralInfraCore/cic-primitive-engine/tree/109d3e2b57b7b21bef3c5e29e2f2335e422b9860",
+      "family": "C4-WP4-full-acceptance",
+      "role": "real pinned binary/WASM implementation used in the test",
+      "raw_sha256": "UNKNOWN:not rehashed in this pass",
+      "relation": "partial"
+    },
+    {
+      "id": "C4-ORACLE",
+      "repository": "CentralInfraCore/cic-module-oracle-cloud",
+      "commit": "a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3",
+      "path": "pinned Oracle module",
+      "url": "https://github.com/CentralInfraCore/cic-module-oracle-cloud/tree/a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3",
+      "family": "C4-WP4-full-acceptance",
+      "role": "real pinned Oracle WASM module; provider/trust fixtures partly synthetic",
+      "raw_sha256": "UNKNOWN:not rehashed in this pass",
+      "relation": "contextual"
+    }
+  ],
+  "deduplication": {
+    "family": "C4-WP4-full-acceptance",
+    "rule": "Multiple files, CI logs, artifact manifests, retries, or repeat runs from the same source family are not counted as independent studies. The listed source rows retain their distinct roles but may share one underlying run/population."
+  },
+  "trust_assumptions": [
+    "Separate offline verifier process/binary; 10 processes recorded",
+    "Verifier and executor are not independent implementations or trust domains; share the codebase/test harness",
+    "Schema, grammar and selected release data pinned; signature/trust bundle, mapping and provider response partly synthetic/stubbed"
+  ],
+  "counterevidence_and_negative_results": [
+    "Two schemas and four mapped fields only",
+    "Offline acceptance means completeness/consistency of the proof package, not that a DRIFT verdict is conformant",
+    "Does not establish execution truth or observation truth",
+    "No live OCI, production PKI, external verifier or third-party reproduction",
+    "An actor holding the record signing key can consistently rewrite the record accepted by the verifier"
+  ],
+  "known_limitations": [
+    "Two schemas and four mapped fields only",
+    "Offline acceptance means completeness/consistency of the proof package, not that a DRIFT verdict is conformant",
+    "Does not establish execution truth or observation truth",
+    "No live OCI, production PKI, external verifier or third-party reproduction",
+    "An actor holding the record signing key can consistently rewrite the record accepted by the verifier"
+  ],
+  "raw_primary_artifact_digests": "UNKNOWN unless a full SHA-256 value is explicitly recorded per source; source Git commits and immutable URLs pin the referenced revision but are not substitutes for raw-file SHA-256.",
+  "interpretation": "This is stronger than function-level serialization characterization: it is an integrated, bounded acceptance result. It does not prove the full intent-to-observation claim under real-world trust or hostile executor conditions.",
+  "minimum_future_protocol": "Freeze threat actors, trusted components and verifier-visible inputs per claim. Replay the retained bundle with an independently implemented verifier, add signer-key compromise/consistent rewrite and observation-forgery controls, then separately test real provider and PKI trust. Do not count the 2026-12-05 run and its artifact/package files as separate trials.",
+  "executed_in_this_package": false
+}

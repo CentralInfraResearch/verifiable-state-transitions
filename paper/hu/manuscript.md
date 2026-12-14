@@ -136,6 +136,12 @@ A rögzített CIC-Relay-revízió hat kategóriájú Merkle verifikációs manif
 
 E megfigyelések hasznos alapot adnak a következő, kontraktszintű tesztekhez, de nem igazolják az elfogadott objektumok elérhetőségét vagy a biztonsági hatást. A védhető következtetés korlátozott: a vizsgált függvények a megadott bemeneteken a jelentett szerializációs viselkedést mutatják. A tágabb kérdés — hogy ezek a viselkedések elfogadott kontraktusok és explicit bizalmi feltételek mellett befolyásolják-e a verifikátor döntését — nyitott.
 
+## Történeti evidencia integrálása
+
+A 2026. december 5-i megőrzött acceptance-rekord a Relay, Engine és Oracle modul revízióit a 47512320321 futáshoz és az 15929551250 artifacthoz köti. Az offline verifier két publikált sémához, `CONFORMANT` és `DRIFT` verdict mellett is elfogadta a teljes bizonyítékcsomagot; pozitív és negatív kötési kontrollok, valamint tíz verifier-processz szerepelt. Az `ACCEPTED` azt jelenti, hogy a csomag teljesítette a meghatározott teljességi és konzisztencia-ellenőrzéseket; nem azt, hogy a `DRIFT` állapot megfelel, vagy hogy a végrehajtás és megfigyelés igazságát függetlenül bizonyították. A verifier külön folyamat, de nem független implementáció vagy bizalmi tartomány. Az aláírások, trust bundle-ök, mappingek és szolgáltatói válaszok részben szintetikusak; az eredmény négy leképezett mezőre korlátozódik, élő OCI és külső reprodukció nélkül.
+
+A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-04-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
+
 ## Hivatkozások
 
 1. CIC-Relay, proof_trace.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go

@@ -136,6 +136,12 @@ At the pinned CIC-Relay revision, the implementation contains a six-category Mer
 
 These observations are useful for defining the next contract-level tests, but they do not establish accepted-object reachability or security impact. The defensible conclusion is therefore limited: the tested functions exhibit the reported serialization behaviors under the stated inputs. The broader question—whether these behaviors affect a verifier's decision under accepted contracts and explicit trust assumptions—remains open.
 
+## Historical evidence integration
+
+The retained 5 December 2026 acceptance record binds Relay, Engine and Oracle module revisions to run 47512320321 and artifact 15929551250. The offline verifier accepted complete evidence packages for two published schemas under both `CONFORMANT` and `DRIFT` verdicts, with positive and negative binding controls and ten verifier processes. `ACCEPTED` means that the evidence package passed the defined completeness and consistency checks; it does not mean that a `DRIFT` state is compliant or that execution/observation truth was independently established. The verifier is a separate process, but not an independent implementation or trust domain. Signatures, trust bundles, mappings and provider replies were partly synthetic; the result covers four mapped fields and no live OCI or external reproduction.
+
+The item-level provenance, scope, relation, source revision, deduplication family and limitations are recorded in [the historical evidence dossier](../artifacts/CIR-04-E001-dossier.json). The dossier is an evidence index, not a substitute for the pinned upstream records. Raw upstream SHA-256 values not available in this pass remain marked UNKNOWN.
+
 ## References
 
 1. CIC-Relay, `proof_trace.go`, pinned commit `42c1b2b510028ccc1e286071ff584c0ae639fa75`: https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
