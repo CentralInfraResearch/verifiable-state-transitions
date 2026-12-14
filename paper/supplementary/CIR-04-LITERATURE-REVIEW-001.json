@@ -1,0 +1,289 @@
+{
+  "schema": "cir-literature-review-records/v1",
+  "topic": "CIR-04",
+  "phase": "CIR-LITERATURE-REVIEW-001",
+  "manuscript_version": "v0.14",
+  "baseline_commit": "46c27111",
+  "baseline_files": {
+    "english": {
+      "path": "paper/draft-v0.1.md",
+      "blob_sha": "60de172067138e0a842ac21e88c2421f8a9c2781"
+    },
+    "hungarian": {
+      "path": "paper/hu/manuscript.md",
+      "blob_sha": "f939fccbe921a91fc4b2ac9986e5d5b4e36a6191"
+    }
+  },
+  "review_date": "2026-12-14",
+  "search_design": "targeted narrative review with selected backward and forward citation chasing; not systematic or exhaustive",
+  "questions": [
+    "Which prior systems bind actions, actors, artifacts and logs?",
+    "Which trust assumptions separate evidence production, appraisal and relying-party decisions?",
+    "What is established for stateful verifiable computation and authenticated structures?",
+    "What narrowly remains distinct in CIC's claim decomposition?"
+  ],
+  "search_terms": [
+    "PeerReview practical accountability distributed systems",
+    "in-toto software supply chain provenance",
+    "RFC 9334 RATS architecture",
+    "verifiable computation state",
+    "authenticated data structures state transitions",
+    "accountability evidence chains"
+  ],
+  "discovery_channels": [
+    "ACM SOSP",
+    "USENIX Security",
+    "IETF RFC",
+    "SOSP author paper",
+    "Dagstuhl proceedings"
+  ],
+  "selection": {
+    "include": [
+      "Primary peer-reviewed research or normative standards directly relevant to the stated research question",
+      "Work providing formal models, methods, empirical results, or explicit counterevidence"
+    ],
+    "exclude": [
+      "Secondary commentary as evidence for study findings",
+      "Sources whose only connection is broad keyword overlap"
+    ],
+    "screening_counts": "NOT_RECORDED; search was not a systematic review"
+  },
+  "records": [
+    {
+      "authors": [
+        "Andreas Haeberlen",
+        "Petr Kouznetsov",
+        "Peter Druschel"
+      ],
+      "title": "PeerReview: Practical Accountability for Distributed Systems",
+      "year": 2007,
+      "venue": "SOSP 2007, 175–188",
+      "doi": "10.1145/1294261.1294279",
+      "url": "https://doi.org/10.1145/1294261.1294279",
+      "access_level": "full_text_read",
+      "access_url": "https://www.cs.cmu.edu/~dga/papers/peerreview-sosp2007.pdf",
+      "sections_pages_reviewed": [
+        "§§1–5",
+        "accountability model",
+        "monitor assumptions",
+        "evaluation"
+      ],
+      "research_question": "How can participants detect protocol deviations and attribute them in distributed systems?",
+      "formal_model": "Tamper-evident per-node logs, reference monitors, deterministic action/signature model.",
+      "methodology": "System design and implementation with applications to three system types.",
+      "population": "Three system/application settings; not a large statistical sample.",
+      "results": "Practical accountability based on verifiable logs under stated monitor assumptions.",
+      "validity_conditions": [
+        "Trusted/reference monitor and cryptographic assumptions",
+        "Observed actions must be representable in logs"
+      ],
+      "limitations": [
+        "Does not establish external truth of observations beyond monitor boundary"
+      ],
+      "relation_to_CIR": "Strong prior evidence-chain/accountability system.",
+      "novelty_effect": "Falsifies generic novelty of accountable tamper-evident evidence chains."
+    },
+    {
+      "authors": [
+        "Santiago Torres-Arias",
+        "Hammad Afzali",
+        "Trishank Karthik Kuppusamy",
+        "Reza Curtmola",
+        "Justin Cappos"
+      ],
+      "title": "in-toto: Providing farm-to-table guarantees for bits and bytes",
+      "year": 2019,
+      "venue": "USENIX Security 2019",
+      "doi": null,
+      "url": "https://www.usenix.org/system/files/sec19-torres-arias.pdf",
+      "access_level": "full_text_read",
+      "sections_pages_reviewed": [
+        "threat model",
+        "design",
+        "evaluation"
+      ],
+      "research_question": "How can software supply-chain steps and artifacts be verifiably bound to authorized functionaries?",
+      "formal_model": "Layout, functionaries, signed link metadata and artifact hashes.",
+      "methodology": "System design, implementation and attack/use-case evaluation.",
+      "population": "Software supply-chain workflows and historical compromise cases.",
+      "results": "Verifies conformance of recorded steps to authorized layout and artifact relations.",
+      "validity_conditions": [
+        "Trust in authorized keys, layout and signing process"
+      ],
+      "limitations": [
+        "Signed metadata does not independently prove physical execution truth"
+      ],
+      "relation_to_CIR": "Direct prior for transition/evidence chain binding.",
+      "novelty_effect": "Falsifies broad novelty for binding actors, steps and artifacts."
+    },
+    {
+      "authors": [
+        "IETF RATS Working Group"
+      ],
+      "title": "Remote ATtestation procedureS (RATS) Architecture",
+      "year": 2023,
+      "venue": "RFC 9334",
+      "doi": "10.17487/RFC9334",
+      "url": "https://www.rfc-editor.org/rfc/rfc9334",
+      "access_level": "full_normative_text_read",
+      "sections_pages_reviewed": [
+        "§§3, 5–7",
+        "roles and trust relationships"
+      ],
+      "research_question": "What architecture separates evidence production, appraisal, and relying-party decisions?",
+      "formal_model": "Attester/Evidence, Verifier appraisal, Attestation Result, Relying Party and trust anchors.",
+      "methodology": "Standards architecture and threat/trust model.",
+      "population": "Remote attestation architecture; not empirical sample.",
+      "results": "Explicitly separates roles and trust assumptions.",
+      "validity_conditions": [
+        "Trust anchor, verifier policy and freshness assumptions"
+      ],
+      "limitations": [
+        "Normative architecture; does not guarantee truth beyond trusted measurement chain"
+      ],
+      "relation_to_CIR": "Prior explicit trust-boundary and evidence appraisal model.",
+      "novelty_effect": "Narrows novelty of separating evidence from appraisal and relying-party decision."
+    },
+    {
+      "authors": [
+        "Viktor K. Braun et al."
+      ],
+      "title": "Verifying computations with state",
+      "year": 2013,
+      "venue": "SOSP 2013, 341–357",
+      "doi": "10.1145/2517349.2522733",
+      "url": "https://doi.org/10.1145/2517349.2522733",
+      "access_level": "full_text_read",
+      "sections_pages_reviewed": [
+        "model",
+        "protocol",
+        "evaluation"
+      ],
+      "research_question": "How can computations over mutable state be verified efficiently?",
+      "formal_model": "Cryptographic proof-based verification of stateful computation.",
+      "methodology": "System construction and empirical evaluation.",
+      "population": "Benchmark computations; exact sample not asserted.",
+      "results": "Pantry enables verification of stateful computations with authenticated state.",
+      "validity_conditions": [
+        "Cryptographic assumptions and supported computation model"
+      ],
+      "limitations": [
+        "Does not itself establish provenance/observational truth of infrastructure change"
+      ],
+      "relation_to_CIR": "Prior verifiable state computation.",
+      "novelty_effect": "Falsifies broad novelty of verifiable state transitions."
+    },
+    {
+      "authors": [
+        "Andreas Lochbihler",
+        "Filip Marić"
+      ],
+      "title": "Authenticated Data Structures as Functors in Isabelle/HOL",
+      "year": 2020,
+      "venue": "FMBC 2020, Article 6",
+      "doi": "10.4230/OASIcs.FMBC.2020.6",
+      "url": "https://doi.org/10.4230/OASIcs.FMBC.2020.6",
+      "access_level": "full_text_read",
+      "sections_pages_reviewed": [
+        "formalization",
+        "assumptions",
+        "proof construction"
+      ],
+      "research_question": "How can authenticated data structures be formalized and composed?",
+      "formal_model": "Authenticated data structures and functorial composition in Isabelle/HOL.",
+      "methodology": "Mechanized formalization.",
+      "population": "Formal data-structure constructions.",
+      "results": "Formal proof framework for authenticated structures under cryptographic assumptions.",
+      "validity_conditions": [
+        "Collision-resistance/security assumptions"
+      ],
+      "limitations": [
+        "Data-structure integrity, not execution truth"
+      ],
+      "relation_to_CIR": "Prior formal Merkle/authenticated evidence.",
+      "novelty_effect": "Narrows any claim to novel authenticated evidence structure."
+    },
+    {
+      "authors": [
+        "Simon Oddershede Gregersen",
+        "Chaitanya Agarwal",
+        "Joseph Tassarotti"
+      ],
+      "title": "Logical Relations for Formally Verified Authenticated Data Structures",
+      "year": 2025,
+      "venue": "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security",
+      "doi": "10.1145/3719027.3744801",
+      "url": "https://doi.org/10.1145/3719027.3744801",
+      "access_level": "full_text_read",
+      "access_url": "https://simongregersen.com/papers/2025-authentikit.pdf",
+      "sections_pages_reviewed": [
+        "abstract",
+        "§1",
+        "formal model and proof sections",
+        "limitations/assumptions"
+      ],
+      "research_question": "How can security and correctness of automatically generated authenticated data structures be established?",
+      "formal_model": "Relational separation logic/type abstraction semantics for collision-resistant hashes; prover/verifier and ideal semantics; mechanized in Rocq using Iris.",
+      "methodology": "Mechanized formal proof, correctness of optimizations, and sound linking of handwritten and generated implementations.",
+      "population": "Formal library and implementations; no infrastructure deployment population.",
+      "results": "Proves security/correctness properties conditional on formal model and collision resistance.",
+      "validity_conditions": [
+        "Collision-resistant hash assumption",
+        "Program and verifier behavior conform to the formal semantics"
+      ],
+      "limitations": [
+        "Authenticated operation outputs do not prove external execution or observation truth",
+        "Not an infrastructure-specific threat model or deployment evaluation"
+      ],
+      "relation_to_CIR": "Strong prior for cryptographic authenticated computation and verifier correctness; bounds generic Relay proof-chain claims.",
+      "novelty_effect": "Rules out novelty of authenticated-data-structure proofs and generic verifiable computation; leaves system-specific evidence-claim boundaries as characterization."
+    }
+  ],
+  "comparative_axes": [
+    "operational mechanism",
+    "semantics and decision boundary",
+    "formal model and assumptions",
+    "empirical population and outcome"
+  ],
+  "novelty_boundary": "Candidate contribution is provisional and narrowed by the listed prior work; no priority or novelty claim is established.",
+  "limitations": [
+    "Targeted narrative and citation-chained search, not systematic; no exhaustive standards/security survey.",
+    "Citation chasing was selective, not exhaustive.",
+    "Access status is stated per record; inaccessible full text was not inferred from abstract.",
+    "This targeted gap-closure pass is selective, not systematic or exhaustive; forward citation chasing and full-text access remain incomplete where recorded."
+  ],
+  "claim_status": "proposed",
+  "experiments_started": false,
+  "claim_promoted": false,
+  "citation_chasing": [
+    {
+      "seed": "PeerReview (SOSP 2007)",
+      "direction": "forward/author-page follow-up",
+      "followed": "Accountable Virtual Machines (OSDI 2010) and Fault Detection Problem (OPODIS 2009), listed in the PeerReview research group publication page.",
+      "relation": "later accountability work, not treated as identical protocol"
+    },
+    {
+      "seed": "in-toto and RFC 9334",
+      "direction": "adjacent standards/system comparison",
+      "followed": "SLSA provenance and RATS evidence/appraisal/relying-party model.",
+      "relation": "supply-chain provenance and remote-attestation trust boundaries"
+    }
+  ],
+  "deduplication_policy": "Deduplicate versions/records that refer to the same underlying study by DOI and work identity; an expanded journal version and conference version are one evidence family, not independent evidence. Distinct studies are not pooled solely because they share authors or topic.",
+  "gap_closure": {
+    "scope": "Targeted literature gap closure only; this does not repeat the prior search and is not systematic or exhaustive.",
+    "high_impact_findings": [
+      "PeerReview, in-toto, RATS and mechanized authenticated-data-structure proofs establish extensive prior art for accountability, attestation and authenticated computation.",
+      "Remaining contribution is bounded characterization of which Relay claims are supported under explicit trust assumptions."
+    ],
+    "manuscript_impact": "Remove broad priority/firstness implications; retain only a precise, source-pinned question distinct in unit, semantics and evaluation outcome.",
+    "closure_criteria": [
+      "Complete direct construct/definition comparison against closest prior models",
+      "Record access level for every cited source and do not infer unavailable full text",
+      "Independent critical review of source interpretation",
+      "Keep new empirical work and original claims separate"
+    ],
+    "external_collaboration": "Independent verifier/security reviewer needed for any comparative claim.",
+    "status": "targeted_gap_findings_integrated; literature closure not claimed"
+  }
+}

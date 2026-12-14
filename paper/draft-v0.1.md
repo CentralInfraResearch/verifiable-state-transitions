@@ -1,6 +1,6 @@
 # Verifiable Semantic State Transitions: Claims, Trust Boundaries, and Pinned-Source Characterization
 
-**CIR-04 · Manuscript v0.12 · 2026-12-14**  
+**CIR-04 · Manuscript v0.13 · 2026-12-14**  
 **Research claim:** CIR-04-C001 — proposed  
 **Security impact:** not established  
 **Review status:** draft; not peer reviewed
@@ -30,6 +30,19 @@ The closest prior-work seed in the current comparison is [in-toto](https://www.u
 CIC's manifest and ProofTrace are implementation-specific objects: the manifest commits to six categories of build evidence, while ProofTrace links ordered execution-step records. This structural difference is not evidence that CIC replaces or improves on in-toto. That conclusion would require a comparative protocol and executed controls.
 
 The existing draft also identifies proof-carrying authorization and attestation formats as comparison areas. It notes that a signed-statement envelope such as DSSE concerns signature representation; the present work has not evaluated it against CIC. The bibliography and threat-model comparison remain preliminary, and no systematic literature review has been completed.
+
+### Accountability, attestation, and authenticated computation are established
+
+The evidence-chain claim must be bounded against systems that already bind actions, actors, and records. PeerReview uses tamper-evident per-node logs and reference-monitor assumptions to detect deviations in distributed systems; its guarantees depend on deterministic actions and trusted monitoring conditions (Haeberlen, Kouznetsov, and Druschel, SOSP 2007, [DOI 10.1145/1294261.1294279](https://doi.org/10.1145/1294261.1294279); [full paper](https://www.cs.cmu.edu/~dga/papers/peerreview-sosp2007.pdf)). in-toto specifies authorized supply-chain steps and verifies signed link metadata and artifact relationships (Torres-Arias et al., USENIX Security 2019, [paper](https://www.usenix.org/system/files/sec19-torres-arias.pdf)). These are strong counterexamples to a generic novelty claim for accountable, signed evidence chains.
+
+RFC 9334’s RATS architecture separates an Attester’s Evidence, a Verifier’s appraisal under policies, and a Relying Party’s appraisal of the resulting Attestation Result; it explicitly relies on trust anchors and verifier/policy assumptions (2023, §§3, 6–7, [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334)). Verifiable computation and authenticated data structures likewise predate CIC: Pantry verifies stateful computations through cryptographic proofs (Braun et al., SOSP 2013, [DOI 10.1145/2517349.2522733](https://doi.org/10.1145/2517349.2522733)); formal authenticated-data-structure work states its collision-resistance assumptions explicitly (Lochbihler and Marić, FMBC 2020, [DOI 10.4230/OASIcs.FMBC.2020.6](https://doi.org/10.4230/OASIcs.FMBC.2020.6)).
+
+Thus the candidate contribution is not the invention of accountability, attestations, Merkle evidence, or verifiable execution. It is a bounded binding model for infrastructure transitions that separately names intent, state, decision, execution, and observation claims and states which verifier and trust assumptions support each link. The recovered WP4 acceptance artifact establishes only the tested integration behavior under its synthetic trust setup and pinned revisions; it does not establish external execution truth or independent trust-domain operation.
+
+
+### Gap-closure finding: authenticated computation already has mechanized security and correctness proofs
+
+The formal prior art is stronger than hash-chain characterization alone. Gregersen, Agarwal, and Tassarotti give a mechanized Rocq/Iris proof of security and correctness for a library that generates authenticated data structures, including optimized implementations and sound links between handwritten and generated code (CCS 2025, [DOI 10.1145/3719027.3744801](https://doi.org/10.1145/3719027.3744801); [full paper](https://simongregersen.com/papers/2025-authentikit.pdf)). Its verifier guarantee is conditional on collision-resistant hashes and the paper's formal semantics; it concerns proof validity for authenticated operations, not whether an external infrastructure action truly occurred or whether its observation was honest. Together with PeerReview, in-toto, and RATS, this rules out novelty for generic tamper-evident action records, authenticated transitions, or signed evidence chains. The remaining defensible contribution is a source-pinned characterization of which claims the CIC Relay evidence actually supports under explicit trust assumptions—and which claims (notably execution and observation truth) it cannot establish. Any stronger comparative or end-to-end claim requires a separate verifier and matched threat model.
 
 ## 3. Method and design
 
@@ -159,3 +172,16 @@ The recovered ZIP and its machine-readable [archive manifest](supplementary/CIR-
 3. Torres-Arias et al. “in-toto: Providing farm-to-table guarantees for bits and bytes.” USENIX Security 2019: https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
 4. in-toto specification (versioned release): https://github.com/in-toto/specification/blob/v1.0/in-toto-spec.md
 5. CIR-04-SERIALIZATION-CHARACTERIZATION-001, pinned-source characterization evidence at evidence HEAD `77d652fd5fca7213377074b07926a74b0b83afaa`: https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md
+
+### Additional literature reviewed
+
+- Torres-Arias, S., et al. (2019). in-toto: Providing farm-to-table guarantees for bits and bytes. *Proceedings of USENIX Security 2019*. https://www.usenix.org/system/files/sec19-torres-arias.pdf.
+
+### Additional literature reviewed
+
+- Haeberlen, A., Kouznetsov, P., & Druschel, P. (2007). PeerReview: Practical Accountability for Distributed Systems. *Proceedings of SOSP 2007*, 175–188. https://doi.org/10.1145/1294261.1294279.
+- IETF RATS Working Group. (2023). Remote ATtestation procedureS (RATS) Architecture. RFC 9334. https://doi.org/10.17487/RFC9334.
+- Braun, B., et al. (2013). Verifying computations with state. *Proceedings of SOSP 2013*, 341–357. https://doi.org/10.1145/2517349.2522733.
+- Lochbihler, A., & Marić, F. (2020). Authenticated Data Structures as Functors in Isabelle/HOL. *FMBC 2020*, Article 6. https://doi.org/10.4230/OASIcs.FMBC.2020.6.
+- Gregersen, S. O., Agarwal, C., & Tassarotti, J. (2025). Logical Relations for Formally Verified Authenticated Data Structures. *Proceedings of ACM CCS 2025*. https://doi.org/10.1145/3719027.3744801.
+

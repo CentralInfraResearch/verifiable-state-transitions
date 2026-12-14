@@ -1,6 +1,6 @@
 # Verifikálható szemantikai állapotátmenetek: állítások, bizalmi határok és rögzített forrás karakterizációja
 
-**CIR-04 · Munkakézirat v0.12 · 2026-12-14**  
+**CIR-04 · Munkakézirat v0.13 · 2026-12-14**  
 **Kutatási állítás:** CIR-04-C001 — proposed  
 **Biztonsági hatás:** nincs megállapítva  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
@@ -30,6 +30,19 @@ A jelenlegi összevetés legközelebbi előzménye az [in-toto](https://www.usen
 A CIC manifestje és ProofTrace-je implementációspecifikus objektumok: a manifest hat kategória build-evidenciát köt le, a ProofTrace rendezett végrehajtási lépéseket láncol. Ez a szerkezeti különbség nem bizonyítja, hogy a CIC helyettesíti vagy javítja az in-toto-t. Ehhez összehasonlító protokoll és végrehajtott kontrollok kellenek.
 
 A korábbi draft a proof-carrying authorization és attestation formátumokat is összehasonlítási irányként jelöli. A DSSE-hez hasonló aláírt állításburkoló aláírásreprezentációval foglalkozik; a jelen munka ezt nem értékelte a CIC-kel szemben. Az irodalomjegyzék és a fenyegetési modell összevetése előzetes, szisztematikus szakirodalmi áttekintés nem készült.
+
+### Az elszámoltathatóság, az attestáció és a hitelesített számítás bevett területek
+
+Az evidencialáncra vonatkozó állítást olyan rendszerekhez kell viszonyítani, amelyek már összekapcsolják a műveleteket, szereplőket és rekordokat. A PeerReview manipulációt kimutató, csomópontonkénti naplókat és referencia-monitorra vonatkozó bizalmi feltételeket használ az elosztott rendszerek eltéréseinek felismerésére; garanciái determinisztikus műveletektől és megbízható megfigyelési feltételektől függenek (Haeberlen, Kouznetsov és Druschel, SOSP 2007, [DOI 10.1145/1294261.1294279](https://doi.org/10.1145/1294261.1294279); [teljes tanulmány](https://www.cs.cmu.edu/~dga/papers/peerreview-sosp2007.pdf)). Az in-toto engedélyezett ellátásilánc-lépéseket ír le, és aláírt metaadatok, valamint artifactkapcsolatok ellenőrzését végzi (Torres-Arias és mtsai, USENIX Security 2019, [tanulmány](https://www.usenix.org/system/files/sec19-torres-arias.pdf)). Ezek erős ellenpéldák az elszámoltatható, aláírt evidencialánc általános újdonságára.
+
+Az RFC 9334 RATS-architektúrája külön kezeli az Attester által szolgáltatott Evidence-t, a Verifier szabályzat szerinti értékelését és a Relying Party döntését az Attestation Result alapján; kifejezetten rögzíti a bizalmi horgonyokra, verifierre és szabályzatra vonatkozó feltételezéseket (2023, 3., 6–7. §, [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334)). A verifikálható számítás és a hitelesített adatszerkezetek szintén a CIC előtti területek: a Pantry kriptográfiai bizonyításokkal ellenőrzi az állapottartó számításokat (Braun és mtsai, SOSP 2013, [DOI 10.1145/2517349.2522733](https://doi.org/10.1145/2517349.2522733)); a hitelesített adatszerkezetek formális munkái explicit módon rögzítik a kollíziómentességi feltevéseket (Lochbihler és Marić, FMBC 2020, [DOI 10.4230/OASIcs.FMBC.2020.6](https://doi.org/10.4230/OASIcs.FMBC.2020.6)).
+
+A lehetséges hozzájárulás tehát nem az elszámoltathatóság, attestáció, Merkle-evidencia vagy verifikálható végrehajtás feltalálása. Hanem egy korlátozott infrastruktúra-átmeneti kötési modell, amely külön megnevezi a szándékra, állapotra, döntésre, végrehajtásra és megfigyelésre vonatkozó állításokat, és minden kapcsolathoz rögzíti a verifier- és bizalmi feltételeket. A visszanyert WP4 acceptance artifact csak a tesztelt integrációs viselkedést igazolja a szintetikus bizalmi beállítás és a rögzített revíziók mellett; külső végrehajtási igazságot vagy független bizalmi tartományt nem bizonyít.
+
+
+### Gap-closure megállapítás: a hitelesített számítás biztonságosságára és helyességére már léteznek géppel ellenőrzött bizonyítások
+
+A formális előzmény erősebb, mint a hash-láncok puszta karakterizációja. Gregersen, Agarwal és Tassarotti Rocq/Iris rendszerben géppel ellenőrzött bizonyítást adnak egy olyan könyvtár biztonságosságára és helyességére, amely hitelesített adatszerkezeteket generál; az optimalizált implementációkat és a kézzel írt, illetve generált kód biztonságos összekapcsolását is vizsgálják (CCS 2025, [DOI 10.1145/3719027.3744801](https://doi.org/10.1145/3719027.3744801); [teljes cikk](https://simongregersen.com/papers/2025-authentikit.pdf)). A verifier garanciája ütközésálló hash-függvényeket és a cikk formális szemantikáját feltételezi; hitelesített műveletek bizonyítékának érvényességéről szól, nem arról, hogy egy külső infrastruktúra-művelet ténylegesen megtörtént-e, vagy a megfigyelés igaz-e. A PeerReview, az in-toto és az RATS eredményeivel együtt ez kizárja az általános, manipulációt jelző műveleti naplók, hitelesített átmenetek vagy aláírt evidencialáncok újdonságát. A fennmaradó, védhető hozzájárulás annak rögzített forrású karakterizációja, hogy a CIC Relay bizonyítékai mely állításokat támasztják alá explicit bizalmi feltételek mellett, és melyeket — különösen a végrehajtás és megfigyelés igazságát — nem képesek igazolni. Erősebb összehasonlító vagy végpontok közötti állításhoz külön verifier és illesztett fenyegetési modell szükséges.
 
 ## 3. Módszer és vizsgálati terv
 
@@ -162,3 +175,16 @@ A visszanyert ZIP és a gépi [archívummanifest](../supplementary/CIR-04-WP4-ac
 6. WP4 baseline README, a rögzített cic-factory `4c0f4763c92ec74353e8eaa75cf6883f7b2b6946` commiton — https://github.com/CentralInfraCore/cic-factory/blob/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/poc-baseline-2026-12-05/README.md
 7. WP4 futási provenance és CI artifact-index, ugyanazon rögzített baseline commiton — https://github.com/CentralInfraCore/cic-factory/tree/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/poc-baseline-2026-12-05/evidence
 8. Aláíratlan milestone-rekord (`signature: null`), ugyanazon rögzített commiton — https://github.com/CentralInfraCore/cic-factory/blob/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/milestones/2026-12-05-full-acceptance.yaml
+
+### További feldolgozott szakirodalom
+
+- Torres-Arias, S., et al. (2019). in-toto: Providing farm-to-table guarantees for bits and bytes. *Proceedings of USENIX Security 2019*. https://www.usenix.org/system/files/sec19-torres-arias.pdf.
+
+### További feldolgozott szakirodalom
+
+- Haeberlen, A., Kouznetsov, P., & Druschel, P. (2007). PeerReview: Practical Accountability for Distributed Systems. *Proceedings of SOSP 2007*, 175–188. https://doi.org/10.1145/1294261.1294279.
+- IETF RATS Working Group. (2023). Remote ATtestation procedureS (RATS) Architecture. RFC 9334. https://doi.org/10.17487/RFC9334.
+- Braun, B., et al. (2013). Verifying computations with state. *Proceedings of SOSP 2013*, 341–357. https://doi.org/10.1145/2517349.2522733.
+- Lochbihler, A., & Marić, F. (2020). Authenticated Data Structures as Functors in Isabelle/HOL. *FMBC 2020*, Article 6. https://doi.org/10.4230/OASIcs.FMBC.2020.6.
+- Gregersen, S. O., Agarwal, C., & Tassarotti, J. (2025). Logical Relations for Formally Verified Authenticated Data Structures. *Proceedings of ACM CCS 2025*. https://doi.org/10.1145/3719027.3744801.
+
