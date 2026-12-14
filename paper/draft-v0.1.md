@@ -1,6 +1,6 @@
 # Verifiable Semantic State Transitions: Claims, Trust Boundaries, and Pinned-Source Characterization
 
-**CIR-04 · Manuscript v0.11 · 2026-12-14**  
+**CIR-04 · Manuscript v0.12 · 2026-12-14**  
 **Research claim:** CIR-04-C001 — proposed  
 **Security impact:** not established  
 **Review status:** draft; not peer reviewed
@@ -144,13 +144,13 @@ These observations are useful for defining the next contract-level tests, but th
 
 ## Reproducibility
 
-The integrated WP4 acceptance result is pinned to Relay source commit `c823610fde198107c350ee094e94859bb29671c7`, run `47512320321`, and artifact `15929551250`. Engine and Oracle pins are recorded in the pinned provenance file. The pinned run index records artifact SHA-256 `8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a` as the raw-byte digest; this review has not independently downloaded and recomputed the outer ZIP digest. The internal `SHA256SUMS` entries were checked against 606 members in the prior evidence review. The separate function-level serialization controls use Relay revision `42c1b2b510028ccc1e286071ff584c0ae639fa75`; that is not the WP4 acceptance source revision. The pinned milestone record has `signature: null`, so its owner-attributed statement is recorded but not cryptographically authenticated as a standalone payload.
+The integrated WP4 acceptance is pinned to Relay `c823610fde198107c350ee094e94859bb29671c7`, Engine `109d3e2b57b7b21bef3c5e29e2f2335e422b9860`, Oracle module `a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3`, run `47512320321`, and artifact `15929551250`. The recovered 8,664,010-byte ZIP has 607 entries; all 606 files listed in its internal `SHA256SUMS` were recomputed from the ZIP and matched. The outer raw ZIP SHA-256 was also recomputed locally and matched the provider-reported value `8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a`. These checks establish integrity relative to retrieved bytes, not run truth or an independent signature. The separate function-level serialization controls use Relay revision `42c1b2b510028ccc1e286071ff584c0ae639fa75`; it is not the WP4 source revision. The milestone has `signature: null`, so its owner-attributed statement is not independently authenticated.
 
 The verifier ran as a separate offline process and checked supplied evidence; it did not independently rerun the evaluator or operate in a separate administrative trust domain. The test provider was deterministic/stubbed rather than a live cloud service. The acceptance controls support only the pinned integration and verifier behavior under its supplied keys, contracts, and inputs. They do not prove execution truth, observation truth, authorization, key-compromise resistance, or general verifier completeness.
 
 ## Supplementary Artifacts
 
-The reproducibility bundle must preserve the workflow definition, exact source and dependency pins, run and artifact identifiers, positive and negative case inventory, verifier invocation, trust-root assumptions, and a raw SHA-256 manifest for the downloaded ZIP and extracted members. The artifact currently has a documented retention expiry; a durable independent archive has not been established. Until the outer ZIP is downloaded and hashed independently, that checksum field remains UNKNOWN and the package is not fully reproducible.
+The recovered ZIP and its machine-readable [archive manifest](supplementary/CIR-04-WP4-acceptance-archive-manifest.json) provide the run/artifact IDs, three source pins, outer ZIP digest, 607-entry count, and 606/606 internal SHA-256 verification. The local binary archive is not included in this repository and no external immutable deposit is claimed. No archived binary was executed during archive verification.
 
 ## References
 
