@@ -1,6 +1,6 @@
 # Verifikálható szemantikai állapotátmenetek: állítások, bizalmi határok és rögzített forrás karakterizációja
 
-**CIR-04 · Munkakézirat v0.7 · 2026-12-13**  
+**CIR-04 · Munkakézirat v0.9 · 2026-12-14**  
 **Kutatási állítás:** CIR-04-C001 — proposed  
 **Biztonsági hatás:** nincs megállapítva  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
@@ -15,9 +15,9 @@ A kézirat a CIC-Relay rögzített, 42c1b2b510028ccc1e286071ff584c0ae639fa75 rev
 
 A szoftvervégrehajtás evidenciája csak akkor hasznos, ha állításai és bizalmi feltételei egyértelműek. A hash-lánc észlelhetővé teheti a vállalt bájtok változását, az aláírás pedig egy állítást kulcshoz és bizalmi gyökérhez köthet. Egyik sem bizonyítja önmagában az állítás szemantikai igazságát, a megfigyelési forrás megbízhatóságát vagy a művelet engedélyezettségét.
 
-A CIR-04 ezt a határt vizsgálja a CIC ProofTrace és verifikációs manifest struktúráin keresztül. A kutatási kérdés:
+A CIR-04 jelenleg három szerializációs/gyökérképző függvényt karakterizál a CIC ProofTrace és verifikációs manifest implementációjában. A teljes szándék–állapot–döntés–végrehajtás–megfigyelés lánc hosszú távú kutatási motiváció, nem a mostani empirikus eredmény hatóköre. A korlátozott kérdés:
 
-> Explicit bizalmi feltételek mellett képes-e egy verifikátor a szándék, állapot, döntés, végrehajtás és megfigyelés kötését a végrehajtótól függetlenül ellenőrizni?
+> A rögzített CIC-Relay-revízión milyen egyenlőségeket és mezőkötési viselkedést mutatnak a kiválasztott függvények kontrollált bemenetek mellett, és mely bizalmi vagy kontraktusfeltételeket nem vizsgáltuk?
 
 A kérdés szándékosan tágabb annál, hogy újraszámolható-e egy digest vagy ellenőrizhető-e egy aláírás. Érdemi válaszhoz meg kell adni, mely objektumkapcsolatokat ellenőrizzük, mely kulcsokban és gyökerekben bízunk, mit kap az offline verifikátor, és mi marad a bizonyítás határán kívül.
 
@@ -46,13 +46,25 @@ Az elemzés külön verifikációs állításként kezeli:
 
 Az első kettő újraszámítással és ellenőrzött bájt-/mezőmutációkkal karakterizálható. Az aláíró hitelessége bizalmi gyökértől és kulcskezelési feltételezésektől is függ. A jogosultság, a végrehajtás igazsága és a megfigyelés igazsága a hash-konzisztencián túlmutató evidenciát kíván. Ezért a vizsgálat nem sűríti ezeket egyetlen „verified” eredménybe.
 
-### 3.2 Korlátozott karakterizációs módszer
+Ebben a tanulmányban **független verifikátor** alatt olyan külön implementált ellenőrzési útvonalat értünk, amely nem hívja a végrehajtó szerializációs vagy hash-segédjeit, önállóan szerzi be a pontos objektumbájtokat és a bizalmi gyökér bemeneteit, és külön kontrollált folyamatban fut. Az adminisztratív függetlenség — külön kezelők, hitelesítési adatok és infrastruktúra — ennél erősebb, külön tulajdonság. A jelen CI-overlay-ek e definíció szerint nem független verifikátorok: a vizsgált függvényt hívják ugyanabban a rögzített forrásfában. Független verifikációs eredményt nem állítunk.
+
+### 3.2 Kontrollonkénti fenyegetési és bizalmi feltevések
+
+| Kontroll | A tesztben támadó által vezérelt bemenet | Ami e karakterizációban megbízható | Amit nem vizsgáltunk |
+|---|---|---|---|
+| ProofTrace tuple-aliás | A két függvényargumentum, beágyazott NUL-bájtokkal | A rögzített függvényforrás, tesztharness, SHA-256 implementáció | Konstruktor/séma elfogadása, hitelesített objektumútvonal, fogyasztói hatás |
+| Manifest-verzió kihagyása | A `Version` mező, a többi manifestmező rögzítése mellett | A rögzített gyökérképző forrása és a harness | Downstream verzióvalidáció, elfogadott aláírt manifest, policy-újraértelmezés |
+| Üres/null-marker aliás | A runtime input sztringje (`""` vagy szó szerinti `∅`) | A rögzített leaf/root függvények és a harness | Sémabeli elfogadás, fogyasztói függés a különbségtől, végponttól végpontig hatás |
+
+A tesztek felteszik, hogy a rögzített program és a harness a jelentettek szerint fut, és az SHA-256 a specifikációja szerint működik; kompromittált futtatót vagy kulcsot nem modelleznek. Mindhárom esetben a teszt közvetlenül előállíthatja a kétértelmű bemenetet, de ez nem bizonyítja, hogy külső szereplő ilyen értéket küldhet be elfogadott éles objektumba.
+
+### 3.3 Korlátozott karakterizációs módszer
 
 Három kontroll futott a CIC-Relay pontos forráspinről készített ideiglenes checkoutján. A workflow ellenőrizte a checkout SHA-t, három tesztforrást másolt ebbe az ideiglenes checkoutba, majd a meglévő package-tesztekkel futtatta őket. A bemásolt tesztek CI-only, nem követett overlay-k voltak; a CentralInfraCore/CIC_Relay repositoryban sem fájl, sem commit nem változott.
 
 Minden karakterizációhoz pozitív kontroll tartozott: egy közönséges, kétértelműségtől mentes, commitolt érték megváltoztatása módosította a releváns hash-t vagy gyökeret. A tesztek függvényszintű viselkedést vizsgálnak. Nem adtak objektumot éles szolgáltatásnak, nem érintettek külső célt, és nem igazolták, hogy egy magasabb szintű kontraktus minden tesztértéket elfogadna.
 
-### 3.3 Értelmezési szabály
+### 3.4 Értelmezési szabály
 
 Az azonos szerializálást vagy gyökeret kizárólag implementációs megfigyelésként jelentjük. Biztonsági következményhez azt is igazolni kellene, hogy az értékeket az objektumkontraktus elfogadja, eljutnak egy fogyasztóhoz, és elfogadhatatlan döntést vagy kimenetet okoznak. Ha ezt az útvonalat nem teszteltük, az elérhetőség és a hatás ismeretlen marad.
 
@@ -114,7 +126,7 @@ Az in-toto-val vagy más attestation-megoldásokkal végzett jövőbeli összeve
 
 A munka egy CIC-Relay-revízió forrásvizsgálatára és három korlátozott, függvényszintű karakterizációra terjed ki. Nem hajtottunk végre támadást, nem értékeltünk éles szolgáltatást, és nem igazoltuk a kétértelmű bemenetek végponttól végpontig tartó elérhetőségét elfogadott objektumokban. Nem vizsgáltuk a downstream verziókötést, az üres érték és marker megkülönböztetésére támaszkodó fogyasztókat, a kulcskompromittálást, replay-védelmet, frissességet, hiányos trace-eket vagy a megfigyelési forrás igazságát.
 
-A tesztek nem igazolják a verifikátor teljességét egy meg nem adott fenyegetési modellel szemben. A bizalmi feltételeket, kulcsőrzést, elfogadott objektumkontraktusokat és jogosultsági evidenciát teljesebb fenyegetési modellben és független ellenőrzési stratégiában kell rögzíteni. A kapcsolódó irodalom áttekintése előzetes és nem szisztematikus. A korábbi lokális teszt Go hiánya miatt nem futott; a sikeres végrehajtási evidenciát a rögzített GitHub Actions-futások adják.
+A tesztek nem igazolják a verifikátor teljességét egy meg nem adott fenyegetési modellel szemben. A bizalmi feltételeket, kulcsőrzést, elfogadott objektumkontraktusokat és jogosultsági evidenciát teljesebb fenyegetési modellben és független ellenőrzési stratégiában kell rögzíteni. A kapcsolódó irodalom áttekintése előzetes és nem szisztematikus. Az in-toto-val vagy más attestation/verifikációs rendszerrel nem készült azonos artifacton és azonos fenyegetési feltételek mellett végzett összehasonlítás. A korábbi lokális teszt Go hiánya miatt nem futott; a sikeres végrehajtási evidenciát a rögzített GitHub Actions-futások adják.
 
 A három szerializációs hipotézis hatásvizsgálati kérdésként nyitva marad. Sérülékenységet, biztonsági hatást vagy biztonsági garanciát nem igazoltunk; a CIR-04-C001 státusza proposed. Megerősítő eredmény nincs.
 
