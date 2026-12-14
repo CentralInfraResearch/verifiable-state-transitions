@@ -218,5 +218,19 @@
   ],
   "claim_status": "proposed",
   "experiments_started": false,
-  "claim_promoted": false
+  "claim_promoted": false,
+  "citation_chasing": [
+    {
+      "seed": "PeerReview (SOSP 2007)",
+      "direction": "forward/author-page follow-up",
+      "followed": "Accountable Virtual Machines (OSDI 2010) and Fault Detection Problem (OPODIS 2009), listed in the PeerReview research group publication page.",
+      "relation": "later accountability work, not treated as identical protocol"
+    },
+    {
+      "seed": "in-toto and RFC 9334",
+      "direction": "adjacent standards/system comparison",
+      "followed": "SLSA provenance and RATS evidence/appraisal/relying-party model.",
+      "relation": "supply-chain provenance and remote-attestation trust boundaries"
+    }
+  ]
 }
