@@ -1,6 +1,6 @@
 # Verifikálható szemantikai állapotátmenetek: állítások, bizalmi határok és rögzített forrás karakterizációja
 
-**CIR-04 · Munkakézirat v0.9 · 2026-12-14**  
+**CIR-04 · Munkakézirat v0.12 · 2026-12-14**  
 **Kutatási állítás:** CIR-04-C001 — proposed  
 **Biztonsági hatás:** nincs megállapítva  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
@@ -114,6 +114,12 @@ A tesztparancsok bevezetése utáni első workflow-próbálkozást a [4916881953
 
 A [CIR-04-SERIALIZATION-CHARACTERIZATION-001 evidenciarekord](https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md) tartalmazza a pontos eljárást, megfigyeléseket, hash-eket, kontrollokat és értelmezési korlátokat.
 
+## Történeti evidencia integrálása
+
+A 2026. december 5-i megőrzött WP4 acceptance-rekord a Relay `c823610fde198107c350ee094e94859bb29671c7`, az Engine `109d3e2b57b7b21bef3c5e29e2f2335e422b9860` és az Oracle-modul `a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3` revízióját a `47512320321` futáshoz és az `15929551250` artifacthoz köti. Két publikált sémánál, `CONFORMANT` és `DRIFT` verdict mellett is teljes bizonyítékcsomagot fogadott el; pozitív és negatív kötési kontrollokat, valamint tíz offline verifier-folyamatot rögzítettek. A WP4 workflow az objektum-, receipt- és elembizonyíték-bemeneteket Python-referenciával állította elő, majd bájtszinten összevetette a kapcsolódó Forms-kimenettel; ez nem jelenti azt, hogy a bemenetek a teljes Forms plusz Go útvonalon keletkeztek. Az `ACCEPTED` azt jelenti, hogy a csomag teljesítette a meghatározott teljességi és konzisztencia-ellenőrzéseket; nem azt, hogy a `DRIFT` állapot megfelel, vagy hogy a végrehajtás és megfigyelés igazságát függetlenül bizonyították. A verifier külön folyamat, de nem független implementáció vagy adminisztratív bizalmi tartomány. Az aláírások, trust bundle-ök, mappingek és szolgáltatói válaszok részben szintetikusak; az eredmény négy leképezett mezőre korlátozódik, élő OCI és külső reprodukció nélkül. A milestone YAML `signature: null` értéket tartalmaz: a tulajdonosnak tulajdonított elfogadási állítás nincs külön kriptográfiailag hitelesítve.
+
+A tételenkénti eredet, hatókör, kapcsolat, forrásrevízió, deduplikációs család és korlát a [történeti evidencia-dossziéban](../../artifacts/CIR-04-E001-dossier.json) található. A dosszié evidenciaindex, nem helyettesíti a rögzített upstream forrásokat. Az ebben a körben nem ellenőrzött nyers upstream SHA-256 értékek UNKNOWN státuszban maradnak.
+
 ## 6. Diszkusszió
 
 A három kontroll azt mutatja, hogy forrásszintű hash- vagy szerializációs szabályok olyan viselkedést rejthetnek, amely nem látszik, ha a review csak a hash vagy verziómező meglétét ellenőrzi. Nem mutatják azonban, hogy a viselkedés kihasználható vagy sérti a fogyasztói kontraktust. A különbség fontos: azonos függvényszintű gyökerek a vizsgált függvényről szóló megfigyelések; sérülékenységhez elfogadott útvonal és káros következmény szükséges.
@@ -136,10 +142,23 @@ A rögzített CIC-Relay-revízió hat kategóriájú Merkle verifikációs manif
 
 E megfigyelések hasznos alapot adnak a következő, kontraktszintű tesztekhez, de nem igazolják az elfogadott objektumok elérhetőségét vagy a biztonsági hatást. A védhető következtetés korlátozott: a vizsgált függvények a megadott bemeneteken a jelentett szerializációs viselkedést mutatják. A tágabb kérdés — hogy ezek a viselkedések elfogadott kontraktusok és explicit bizalmi feltételek mellett befolyásolják-e a verifikátor döntését — nyitott.
 
+## Reprodukálhatóság
+
+Az integrált WP4 acceptance a Relay `c823610fde198107c350ee094e94859bb29671c7`, az Engine `109d3e2b57b7b21bef3c5e29e2f2335e422b9860`, az Oracle-modul `a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3`, a `47512320321` futás és az `15929551250` artifact alapján van rögzítve. A visszanyert, 8 664 010 bájtos ZIP 607 bejegyzést tartalmaz; a belső `SHA256SUMS` által felsorolt mind a 606 fájl digestjét újraszámoltuk a ZIP-ből, és egyeztek. A külső nyers ZIP SHA-256 értékét is újraszámoltuk, és egyezett a szolgáltató által közölt `8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a` értékkel. Ezek az ellenőrzések a visszanyert bájtok integritását támasztják alá, nem a futás igazságát vagy független aláírást. A külön függvényszintű szerializációs kontrollok Relay-revíziója `42c1b2b510028ccc1e286071ff584c0ae639fa75`; ez nem a WP4 forrásrevíziója. A milestone `signature: null`, ezért a tulajdonosnak tulajdonított állítás nincs függetlenül hitelesítve.
+
+A verifikátor külön offline folyamatként futott és a rendelkezésére bocsátott evidenciát ellenőrizte; nem futtatta újra függetlenül az evaluatort, és nem külön adminisztratív bizalmi tartományban működött. A tesztprovider determinisztikus stub volt, nem élő felhőszolgáltatás. Az acceptance kontrollok csak a rögzített integrációt és verifikátor-viselkedést támasztják alá a megadott kulcsok, szerződések és bemenetek mellett. Nem bizonyítják a végrehajtás vagy megfigyelés igazságát, a jogosultságot, a kulcskompromittálással szembeni ellenállást vagy a verifikátor általános teljességét.
+
+## Kiegészítő artifactok
+
+A visszanyert ZIP és a gépi [archívummanifest](../supplementary/CIR-04-WP4-acceptance-archive-manifest.json) tartalmazza a futás- és artifactazonosítókat, a három forráspint, a külső ZIP-digestet, a 607 bejegyzést és a 606/606 belső SHA-256 ellenőrzést. A bináris archívum nincs ebben a repositoryban, és nem állítunk külső, változtathatatlan letétet. Az archívum ellenőrzésekor nem futtattunk binárist.
+
 ## Hivatkozások
 
 1. CIC-Relay, proof_trace.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/core/cabinet/proof_trace.go
 2. CIC-Relay, manifest.go, rögzített commit: 42c1b2b510028ccc1e286071ff584c0ae639fa75 — https://github.com/CentralInfraCore/CIC_Relay/blob/42c1b2b510028ccc1e286071ff584c0ae639fa75/pkg/merkle/manifest.go
 3. Torres-Arias és mtsai. “in-toto: Providing farm-to-table guarantees for bits and bytes.” USENIX Security 2019 — https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
-4. in-toto specifikáció — https://github.com/in-toto/specification/blob/master/in-toto-spec.md
+4. in-toto specifikáció (rögzített verzió) — https://github.com/in-toto/specification/blob/v1.0/in-toto-spec.md
 5. CIR-04-SERIALIZATION-CHARACTERIZATION-001, forrás-revízióhoz kötött evidencia a 77d652fd5fca7213377074b07926a74b0b83afaa evidencia-HEAD-en — https://github.com/CentralInfraResearch/verifiable-state-transitions/blob/77d652fd5fca7213377074b07926a74b0b83afaa/experiments/evidence/CIR-04-SERIALIZATION-CHARACTERIZATION-001.md
+6. WP4 baseline README, a rögzített cic-factory `4c0f4763c92ec74353e8eaa75cf6883f7b2b6946` commiton — https://github.com/CentralInfraCore/cic-factory/blob/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/poc-baseline-2026-12-05/README.md
+7. WP4 futási provenance és CI artifact-index, ugyanazon rögzített baseline commiton — https://github.com/CentralInfraCore/cic-factory/tree/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/poc-baseline-2026-12-05/evidence
+8. Aláíratlan milestone-rekord (`signature: null`), ugyanazon rögzített commiton — https://github.com/CentralInfraCore/cic-factory/blob/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/milestones/2026-12-05-full-acceptance.yaml

@@ -1,0 +1,39 @@
+{
+  "archive_id": "CIR-04-WP4-ACCEPTANCE-001",
+  "status": "local archival copy; external immutable archive not established",
+  "retrieved_at_utc": "2026-12-14T17:24:21Z",
+  "source": {
+    "repository": "CentralInfraCore/CIC_Relay",
+    "workflow_run_id": 47512320321,
+    "artifact_id": 15929551250,
+    "artifact_name": "wp4-acceptance",
+    "artifact_created_at": "2026-12-05T11:05:32Z",
+    "artifact_expires_at": "2027-03-05T11:01:32Z",
+    "source_revision": "c823610fde198107c350ee094e94859bb29671c7",
+    "engine_revision": "109d3e2b57b7b21bef3c5e29e2f2335e422b9860",
+    "oracle_module_revision": "a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3",
+    "container_image": "golang@sha256:957952ae74dc010608717144399a59a2c6e82ea03d63be1c7ff6577c5a135f93"
+  },
+  "file": {
+    "name": "wp4-acceptance-15929551250.zip",
+    "bytes": 8664010,
+    "sha256": "8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a",
+    "provider_digest": "sha256:8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a",
+    "provider_digest_matches_local": true,
+    "zip_entries": 607,
+    "uncompressed_bytes": 21082055
+  },
+  "internal_integrity": {
+    "manifest_path": "SHA256SUMS",
+    "listed_files": 606,
+    "verified_files": 606,
+    "missing_files": 0,
+    "digest_mismatches": 0,
+    "method": "Recomputed SHA-256 for each listed file directly from the ZIP without extracting or executing archived binaries."
+  },
+  "interpretation": {
+    "reproduction_status": "not reproduced; preserved CI artifact only",
+    "binary_execution": "none",
+    "trust_scope": "Historical WP4 integration acceptance under the synthetic trust inputs declared by the run; package integrity does not prove execution truth, observation truth, or independent verification."
+  }
+}
