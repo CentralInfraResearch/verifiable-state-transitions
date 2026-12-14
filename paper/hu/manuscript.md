@@ -1,6 +1,6 @@
 # Verifikálható szemantikai állapotátmenetek: állítások, bizalmi határok és rögzített forrás karakterizációja
 
-**CIR-04 · Munkakézirat v0.12 · 2026-12-14**  
+**CIR-04 · Munkakézirat v0.13 · 2026-12-14**  
 **Kutatási állítás:** CIR-04-C001 — proposed  
 **Biztonsági hatás:** nincs megállapítva  
 **Review-státusz:** draft; szakmai lektorálás még nem történt
