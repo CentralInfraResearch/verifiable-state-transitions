@@ -12,11 +12,12 @@
   "metrics": {
     "run_id": "47512320321",
     "artifact_id": "15929551250",
-    "artifact_sha256_prefix": "8421b9",
     "schema_cases": 2,
     "verdicts_per_schema": 2,
     "verifier_processes": 10,
-    "mapped_fields": 4
+    "mapped_fields": 4,
+    "artifact_sha256_recorded": "8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a",
+    "artifact_sha256_status": "recorded_in_pinned_baseline_not_independently_recomputed"
   },
   "sources": [
     {
@@ -33,12 +34,12 @@
     {
       "id": "C4-RELAY",
       "repository": "CentralInfraCore/CIC_Relay",
-      "commit": "42c1b2b510028ccc1e286071ff584c0ae639fa75",
-      "path": "WP4 Relay implementation and acceptance controls",
-      "url": "https://github.com/CentralInfraCore/CIC_Relay/tree/42c1b2b510028ccc1e286071ff584c0ae639fa75",
+      "commit": "c823610fde198107c350ee094e94859bb29671c7",
+      "path": "WP4 Relay implementation and acceptance workflow source",
+      "url": "https://github.com/CentralInfraCore/CIC_Relay/tree/c823610fde198107c350ee094e94859bb29671c7",
       "family": "C4-WP4-full-acceptance",
-      "role": "proof-chain and offline verifier behavior",
-      "raw_sha256": "UNKNOWN:not rehashed in this pass",
+      "role": "actual Relay source revision used by WP4 workflow; distinct from the 42c1b2b serialization characterization",
+      "raw_sha256": "UNKNOWN:not independently recomputed for the source files",
       "relation": "partial"
     },
     {
@@ -62,6 +63,28 @@
       "role": "real pinned Oracle WASM module; provider/trust fixtures partly synthetic",
       "raw_sha256": "UNKNOWN:not rehashed in this pass",
       "relation": "contextual"
+    },
+    {
+      "id": "C4-SERIALIZATION-CHARACTERIZATION",
+      "repository": "CentralInfraCore/CIC_Relay",
+      "commit": "42c1b2b510028ccc1e286071ff584c0ae639fa75",
+      "path": "core/cabinet/proof_trace.go; pkg/merkle/manifest.go",
+      "url": "https://github.com/CentralInfraCore/CIC_Relay/tree/42c1b2b510028ccc1e286071ff584c0ae639fa75",
+      "family": "C4-serialization-characterization",
+      "role": "separate source pin for the three function-level serialization/root controls; not the WP4 acceptance Relay revision",
+      "raw_sha256": "UNKNOWN:not independently recomputed",
+      "relation": "contextual"
+    },
+    {
+      "id": "C4-MILESTONE-RECORD",
+      "repository": "CentralInfraCore/cic-factory",
+      "commit": "4c0f4763c92ec74353e8eaa75cf6883f7b2b6946",
+      "path": "docs/milestones/2026-12-05-full-acceptance.yaml",
+      "url": "https://github.com/CentralInfraCore/cic-factory/blob/4c0f4763c92ec74353e8eaa75cf6883f7b2b6946/docs/milestones/2026-12-05-full-acceptance.yaml",
+      "family": "C4-WP4-full-acceptance",
+      "role": "milestone statement explicitly has signature: null; owner-attributed acceptance is not a cryptographically authenticated milestone payload",
+      "raw_sha256": "UNKNOWN:not independently recomputed",
+      "relation": "contextual"
     }
   ],
   "deduplication": {
@@ -71,24 +94,28 @@
   "trust_assumptions": [
     "Separate offline verifier process/binary; 10 processes recorded",
     "Verifier and executor are not independent implementations or trust domains; share the codebase/test harness",
-    "Schema, grammar and selected release data pinned; signature/trust bundle, mapping and provider response partly synthetic/stubbed"
+    "Schema, grammar and selected release data pinned; signature/trust bundle, mapping and provider response partly synthetic/stubbed",
+    "The milestone YAML has signature: null. Its owner-attributed statement is an unsigned record; a signed Git commit authenticates the commit object, not the milestone payload as a separate signed statement."
   ],
   "counterevidence_and_negative_results": [
     "Two schemas and four mapped fields only",
     "Offline acceptance means completeness/consistency of the proof package, not that a DRIFT verdict is conformant",
     "Does not establish execution truth or observation truth",
     "No live OCI, production PKI, external verifier or third-party reproduction",
-    "An actor holding the record signing key can consistently rewrite the record accepted by the verifier"
+    "An actor holding the record signing key can consistently rewrite the record accepted by the verifier",
+    "The WP4 workflow generated object, receipt, and element-evidence inputs using a Python reference and byte-compared them with linked Forms output; it did not generate those inputs exclusively through the Forms plus Go path."
   ],
   "known_limitations": [
     "Two schemas and four mapped fields only",
     "Offline acceptance means completeness/consistency of the proof package, not that a DRIFT verdict is conformant",
     "Does not establish execution truth or observation truth",
     "No live OCI, production PKI, external verifier or third-party reproduction",
-    "An actor holding the record signing key can consistently rewrite the record accepted by the verifier"
+    "An actor holding the record signing key can consistently rewrite the record accepted by the verifier",
+    "The milestone record is unsigned (signature: null); owner attribution in that record is not an authenticated statement."
   ],
-  "raw_primary_artifact_digests": "UNKNOWN unless a full SHA-256 value is explicitly recorded per source; source Git commits and immutable URLs pin the referenced revision but are not substitutes for raw-file SHA-256.",
-  "interpretation": "This is stronger than function-level serialization characterization: it is an integrated, bounded acceptance result. It does not prove the full intent-to-observation claim under real-world trust or hostile executor conditions.",
+  "raw_primary_artifact_digests": "The pinned baseline records artifact 15929551250 SHA-256 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a as a raw-byte digest. This pass has not independently downloaded and recomputed the outer ZIP digest. Source Git commits pin revisions but do not replace per-file raw digests.",
+  "interpretation": "This is a bounded integrated WP4 acceptance result under the declared synthetic trust setup, alongside a separate function-level serialization characterization at Relay 42c1b2b. WP4 used Relay source c823610fde198107c350ee094e94859bb29671c7. The result does not prove the full intent-to-observation claim under real-world trust or hostile executor conditions.",
   "minimum_future_protocol": "Freeze threat actors, trusted components and verifier-visible inputs per claim. Replay the retained bundle with an independently implemented verifier, add signer-key compromise/consistent rewrite and observation-forgery controls, then separately test real provider and PKI trust. Do not count the 2026-12-05 run and its artifact/package files as separate trials.",
-  "executed_in_this_package": false
+  "executed_in_this_package": false,
+  "generation_method": "The WP4 workflow generated object, receipt, and element-evidence inputs from a Python reference implementation, then byte-compared them with linked Forms output. The acceptance result is not evidence that these input objects were generated through the Forms plus Go path end-to-end."
 }
