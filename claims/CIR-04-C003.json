@@ -1,10 +1,11 @@
 {
   "evidence_refs": [
-    "CIR-04-E002"
+    "CIR-04-E002",
+    "CIR-04-E003"
   ],
-  "falsification_criteria": "The workflow/ZIP shows a different invocation count, or the claim is interpreted as implementation or administrative independence.",
+  "falsification_criteria": "The pinned verifier harness does not execute each verification through subprocess.run or the archive/source relationship fails.",
   "id": "CIR-04-C003",
   "review_refs": [],
-  "statement": "The ten verifier invocations in WP4 are processes from one acceptance run, not ten independent implementations, trust domains or external replications.",
+  "statement": "The pinned WP4 harness runs each o1verify check through subprocess.run, so checks have process separation; every process uses the same verifier implementation and run context. This is not implementation, trust-domain, operator or administrative independence, and the process count is not treated as an independent sample.",
   "status": "proposed"
 }

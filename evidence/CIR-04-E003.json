@@ -1,0 +1,9 @@
+{
+  "id": "CIR-04-E003",
+  "kind": "source",
+  "path": "artifacts/CIR-04-E003-source-pointer.json",
+  "sha256": "83e6656e27fa17f100ffc6343a4fbaa14231c6cd3af8c3d940dd367f31377dcf",
+  "source_repository": "CentralInfraCore/CIC_Relay",
+  "source_commit": "c823610fde198107c350ee094e94859bb29671c7",
+  "description": "Pinned harness source used to reconstruct package requirements and subprocess calls; raw digest UNKNOWN."
+}
