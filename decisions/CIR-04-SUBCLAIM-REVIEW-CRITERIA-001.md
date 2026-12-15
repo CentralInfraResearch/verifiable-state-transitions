@@ -1,0 +1,10 @@
+# CIR-04 proposed subclaims – evidence and human-review criteria
+
+All entries below are **proposed**. This document records review criteria; it is not a completed human review, approval, or promotion. Original C001 is unchanged.
+
+| Claim | Unit and population | Pinned source / method | Observed result | Scope and validity | Falsification | Counterevidence / limits | Reproducibility and license | Human-review readiness |
+|---|---|---|---|---|---|---|---|---|
+|CIR-04-C002|One integrated acceptance run; schema × verdict case; verifier process.|Relay `c823610…`, Engine `109d3e…`, Oracle `a59e0f…`; Actions run 47512320321, artifact 15929551250.|Two schemas, two verdict cases per schema, ten verifier processes, under synthetic/stubbed trust inputs.|Offline acceptance behavior under declared test trust; no execution truth, observation truth, production PKI, or external verification.|Artifact/run/source bindings fail or the reported test matrix cannot be reconstructed.|All code and harness in one project; source license mix includes CC BY-NC-SA and Engine no-license-at-pin.|Local ZIP: outer SHA `8421b9…`; 606/606 internal SHA256SUMS entries verified in this session, without executing binaries. Raw ZIP not copied; source access/license constraints recorded.|CONDITIONAL — local artifact is integrity-checked; human reviewer needs access and must respect source licensing.|
+|CIR-04-C003|Verifier-process invocation within one WP4 run.|Same artifact and workflow as C002; same evidence family, not a second run.|Ten invocations observed/reported; no claim of ten independent verifiers.|Process separation only; no implementation, trust-domain, operator or administrative independence.|Run workflow/inventory does not show ten invocations.|Same acceptance run as C002; not independent evidence.|Same retained ZIP; 606 internal checksums pass. Raw distribution remains excluded pending source-rights review.|CONDITIONAL — bounded process-count claim only.|
+
+No `review_refs` are added to the claim records. A future status change requires a real human review against the criteria above and the applicable repository policy.

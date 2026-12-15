@@ -1,0 +1,10 @@
+{
+  "evidence_refs": [
+    "CIR-04-E002"
+  ],
+  "falsification_criteria": "The workflow/ZIP shows a different invocation count, or the claim is interpreted as implementation or administrative independence.",
+  "id": "CIR-04-C003",
+  "review_refs": [],
+  "statement": "The ten verifier invocations in WP4 are processes from one acceptance run, not ten independent implementations, trust domains or external replications.",
+  "status": "proposed"
+}

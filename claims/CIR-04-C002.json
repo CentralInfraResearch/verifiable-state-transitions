@@ -1,0 +1,10 @@
+{
+  "evidence_refs": [
+    "CIR-04-E002"
+  ],
+  "falsification_criteria": "The exact ZIP inventory, workflow record, or source manifests fail to show the stated schemas/cases/processes or source-revision bindings.",
+  "id": "CIR-04-C002",
+  "review_refs": [],
+  "statement": "The retained WP4 run 47512320321 reports offline acceptance under two schemas with two verdict cases per schema and ten verifier-process invocations, using synthetic/stubbed trust inputs; the archived ZIP is bound to Relay revision c823610fde198107c350ee094e94859bb29671c7, Engine revision 109d3e2b57b7b21bef3c5e29e2f2335e422b9860 and Oracle module revision a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3.",
+  "status": "proposed"
+}
