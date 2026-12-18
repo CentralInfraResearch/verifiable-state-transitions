@@ -1,0 +1,22 @@
+{
+  "schema": "cir-evidence-pointer/1",
+  "evidence_id": "CIR-04-E003",
+  "topic": "CIR-04",
+  "evidence_family": "C4-pinned-verifier-harness",
+  "measurement_unit": "Pinned source-code path; subprocess boundary and package/control enumeration",
+  "source": {
+    "repository": "CentralInfraCore/CIC_Relay",
+    "commit": "c823610fde198107c350ee094e94859bb29671c7",
+    "path": "scripts/wp4_verify_packages.py",
+    "url": "https://github.com/CentralInfraCore/CIC_Relay/blob/c823610fde198107c350ee094e94859bb29671c7/scripts/wp4_verify_packages.py",
+    "code_under_test_revision": "c823610fde198107c350ee094e94859bb29671c7",
+    "run_id": "47512320321",
+    "artifact_id": "15929551250"
+  },
+  "source_artifact_sha256": "UNKNOWN",
+  "source_git_blob_sha": "UNKNOWN",
+  "source_license_status": "CC BY-NC-SA 4.0 at the pinned Relay revision; pointer only, no source redistribution",
+  "raw_bytes_in_this_repository": false,
+  "redistribution": "Pointer only",
+  "integrity_note": "Exact source revision and path are pinned; raw file digest was not independently computed in this evidence record."
+}

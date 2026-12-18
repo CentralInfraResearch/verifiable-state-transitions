@@ -1,0 +1,9 @@
+{
+  "description": "Version-pinned source pointer; this repository contains metadata only. Upstream raw SHA-256: 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a. License: CIC_Relay pin CC BY-NC-SA 4.0; bundled Engine source has no license file at its pin; Oracle module CC BY-NC-SA 4.0.",
+  "id": "CIR-04-E002",
+  "kind": "measurement",
+  "path": "artifacts/CIR-04-E002-source-pointer.json",
+  "sha256": "1a0dfc359ba7d9533950ecdbcfe15122176b70170d305b0869671a207b117c0a",
+  "source_commit": "c823610fde198107c350ee094e94859bb29671c7",
+  "source_repository": "CentralInfraCore/CIC_Relay"
+}
