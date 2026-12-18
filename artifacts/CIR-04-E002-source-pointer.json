@@ -1,0 +1,23 @@
+{
+  "evidence_family": "C4-wp4-acceptance",
+  "evidence_id": "CIR-04-E002",
+  "integrity_note": "The evidence record SHA-256 covers this pointer JSON. source_artifact_sha256, when known, covers the separately identified upstream source bytes.",
+  "measurement_unit": "One offline acceptance run; two schemas, cases and verifier invocations in the same run",
+  "raw_bytes_in_this_repository": false,
+  "redistribution": "Pointer only; local archive retained, raw ZIP not copied to the public topic repository",
+  "schema": "cir-evidence-pointer/1",
+  "source": {
+    "artifact_id": "15929551250",
+    "code_under_test_revision": null,
+    "commit": "c823610fde198107c350ee094e94859bb29671c7",
+    "path": "wp4-acceptance-15929551250.zip",
+    "repository": "CentralInfraCore/CIC_Relay",
+    "run_id": "47512320321",
+    "url": "https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320321"
+  },
+  "source_artifact_note": null,
+  "source_artifact_sha256": "8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a",
+  "source_git_blob_sha": null,
+  "source_license_status": "CIC_Relay pin CC BY-NC-SA 4.0; bundled Engine source has no license file at its pin; Oracle module CC BY-NC-SA 4.0",
+  "topic": "CIR-04"
+}
