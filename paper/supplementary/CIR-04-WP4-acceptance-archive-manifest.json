@@ -31,6 +31,31 @@
     "digest_mismatches": 0,
     "method": "Recomputed SHA-256 for each listed file directly from the ZIP without extracting or executing archived binaries."
   },
+  "reported_acceptance": {
+    "required_package_checks": 17,
+    "required_package_checks_passed": 17,
+    "accepted_packages": 15,
+    "expected_refusals": 2,
+    "full_acceptance_packages": 4,
+    "schema_families": 2,
+    "verdict_classes": 2,
+    "source_claim": {
+      "id": "CIR-04-C002",
+      "path": "claims/CIR-04-C002.json",
+      "sha256": "69f014a53ef89376b908eecd4574e82aa025f43edcfe5ae66f99aa827e9cdb3e"
+    },
+    "source_harness": {
+      "repository": "CentralInfraCore/CIC_Relay",
+      "commit": "c823610fde198107c350ee094e94859bb29671c7",
+      "path": "scripts/wp4_verify_packages.py",
+      "sha256": "b657b64905d86c2421e493cc67e23e73dd44549fecbf92cf0a179e1c24996348"
+    },
+    "source_archive_member": {
+      "path": "verification.txt",
+      "sha256": "3426ee700aca21ad59288528896287e01a45122bf1a8458088599e0b5d358d78"
+    },
+    "interpretation": "Historical acceptance summary transcribed from the retained run record and checked against the pinned REQUIRED/FULL harness lists. This is not a rerun of the historical experiment and does not make the private raw ZIP publicly available."
+  },
   "interpretation": {
     "reproduction_status": "not reproduced; preserved CI artifact only",
     "binary_execution": "none",

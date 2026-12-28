@@ -1,0 +1,1005 @@
+schema = "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/audit-v1.json"
+
+[paper]
+md = "paper/manuscript.md"
+pdf = "paper/manuscript-en.pdf"
+
+[study]
+prereg = "prereg"
+explore = "explore"
+experiments = "experiments"
+results = "results"
+report = ["README.md", "paper/manuscript.md"]
+
+[results]
+files = ["results/wp4.json"]
+instruments = ["tools/derive_wp4_summary.py"]
+
+[[numbers.allow]]
+value = "04"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.5281"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 2
+
+[[numbers.allow]]
+value = "2026"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "12"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "14"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 3
+
+[[numbers.allow]]
+value = "1"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "2"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "3"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 4
+
+[[numbers.allow]]
+value = "04"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 5
+
+[[numbers.allow]]
+value = "4.0"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 1
+
+[[numbers.allow]]
+value = "1"
+reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript-en.pdf"
+line = 1
+occurrence = 2
+
+[[numbers.allow]]
+value = "2007"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.1145"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "2019"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "9334"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "2023"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "3"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "6"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "7"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "9334"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 2
+
+[[numbers.allow]]
+value = "2013"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.1145"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 2
+
+[[numbers.allow]]
+value = "2020"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.4230"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "2025"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.1145"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 3
+
+[[numbers.allow]]
+value = "3.1"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "4.0"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "2"
+reason = "PDF page 2; byte-identical published English PDF from the verified CIR-04 Zenodo package, Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript-en.pdf"
+line = 2
+occurrence = 1
+
+[[numbers.allow]]
+value = "3.2"
+reason = "PDF page 3; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 3
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 3; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 3
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 3; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 3
+occurrence = 2
+
+[[numbers.allow]]
+value = "3.3"
+reason = "PDF page 3; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 3
+occurrence = 1
+
+[[numbers.allow]]
+value = "3.4"
+reason = "PDF page 3; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 3
+occurrence = 1
+
+[[numbers.allow]]
+value = "4.0"
+reason = "PDF page 3; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 3
+occurrence = 1
+
+[[numbers.allow]]
+value = "3"
+reason = "PDF page 3; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 3
+occurrence = 1
+
+[[numbers.allow]]
+value = "5.1"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 2
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 3
+
+[[numbers.allow]]
+value = "5.2"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "1"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "2"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "5.3"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "5.4"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "49168934482"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "151254949073"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "49169179991"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "49169365405"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "49169365421"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "49171983311"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "49168819534"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "001"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 2
+
+[[numbers.allow]]
+value = "5"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "47512320321"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "15929551250"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "4.0"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "4"
+reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 2
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 5; byte-identical published English PDF from the verified CIR-04 Zenodo package, Claim/evidence identifier and pinned evidence commit; the linked record is the committed test evidence at the exact revision shown."
+file = "paper/manuscript-en.pdf"
+line = 5
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "PDF page 5; byte-identical published English PDF from the verified CIR-04 Zenodo package, Claim/evidence identifier and pinned evidence commit; the linked record is the committed test evidence at the exact revision shown."
+file = "paper/manuscript-en.pdf"
+line = 5
+occurrence = 1
+
+[[numbers.allow]]
+value = "4.0"
+reason = "PDF page 5; byte-identical published English PDF from the verified CIR-04 Zenodo package, Claim/evidence identifier and pinned evidence commit; the linked record is the committed test evidence at the exact revision shown."
+file = "paper/manuscript-en.pdf"
+line = 5
+occurrence = 1
+
+[[numbers.allow]]
+value = "5"
+reason = "PDF page 5; byte-identical published English PDF from the verified CIR-04 Zenodo package, Claim/evidence identifier and pinned evidence commit; the linked record is the committed test evidence at the exact revision shown."
+file = "paper/manuscript-en.pdf"
+line = 5
+occurrence = 1
+
+[[numbers.allow]]
+value = "47512320321"
+reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 1
+
+[[numbers.allow]]
+value = "15929551250"
+reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 2
+
+[[numbers.allow]]
+value = "04"
+reason = "Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
+file = "paper/manuscript.md"
+line = 3
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "Claim identifier only; the referenced claim file at this exact revision records status proposed."
+file = "paper/manuscript.md"
+line = 4
+occurrence = 1
+
+[[numbers.allow]]
+value = "1"
+reason = "The three bounded function-level controls and the numbered control labels are backed by the three committed test-source overlays and the pinned run records linked in the paragraph."
+file = "paper/manuscript.md"
+line = 12
+occurrence = 1
+
+[[numbers.allow]]
+value = "2"
+reason = "The three bounded function-level controls and the numbered control labels are backed by the three committed test-source overlays and the pinned run records linked in the paragraph."
+file = "paper/manuscript.md"
+line = 12
+occurrence = 1
+
+[[numbers.allow]]
+value = "3"
+reason = "The three bounded function-level controls and the numbered control labels are backed by the three committed test-source overlays and the pinned run records linked in the paragraph."
+file = "paper/manuscript.md"
+line = 12
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "The three bounded function-level controls and the numbered control labels are backed by the three committed test-source overlays and the pinned run records linked in the paragraph."
+file = "paper/manuscript.md"
+line = 12
+occurrence = 1
+
+[[numbers.allow]]
+value = "1"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 14
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "Research-topic identifier; the exact scope is defined in this revision of the manuscript and claim record."
+file = "paper/manuscript.md"
+line = 18
+occurrence = 1
+
+[[numbers.allow]]
+value = "2"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 26
+occurrence = 1
+
+[[numbers.allow]]
+value = "2007"
+reason = "Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript.md"
+line = 36
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.1145"
+reason = "Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript.md"
+line = 36
+occurrence = 1
+
+[[numbers.allow]]
+value = "2019"
+reason = "Bibliographic year and DOI digits; trace to the cited PeerReview and in-toto primary publication links on this line."
+file = "paper/manuscript.md"
+line = 36
+occurrence = 1
+
+[[numbers.allow]]
+value = "9334"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "2023"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "3"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "6"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "7"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "9334"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 2
+
+[[numbers.allow]]
+value = "2013"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.1145"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "2020"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.4230"
+reason = "RFC section and publication-year/DOI digits; trace to the linked RFC 9334, Pantry and FMBC primary sources on this line."
+file = "paper/manuscript.md"
+line = 38
+occurrence = 1
+
+[[numbers.allow]]
+value = "2025"
+reason = "Publication year and DOI digits; trace to the linked CCS 2025 primary paper on this line."
+file = "paper/manuscript.md"
+line = 45
+occurrence = 1
+
+[[numbers.allow]]
+value = "10.1145"
+reason = "Publication year and DOI digits; trace to the linked CCS 2025 primary paper on this line."
+file = "paper/manuscript.md"
+line = 45
+occurrence = 1
+
+[[numbers.allow]]
+value = "3"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 47
+occurrence = 1
+
+[[numbers.allow]]
+value = "3.1"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 49
+occurrence = 1
+
+[[numbers.allow]]
+value = "3.2"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 64
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "Table control identifier; the three control definitions are listed in this table and backed by the pinned test sources."
+file = "paper/manuscript.md"
+line = 68
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "SHA-256 algorithm digits in the stated assumption; this is an algorithm identifier, not a measured quantity."
+file = "paper/manuscript.md"
+line = 72
+occurrence = 1
+
+[[numbers.allow]]
+value = "3.3"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 74
+occurrence = 1
+
+[[numbers.allow]]
+value = "3.4"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 80
+occurrence = 1
+
+[[numbers.allow]]
+value = "4"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 84
+occurrence = 1
+
+[[numbers.allow]]
+value = "5"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 92
+occurrence = 1
+
+[[numbers.allow]]
+value = "5.1"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 94
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "The tuple test and its control are backed by the pinned source test at experiments/controls/serialization/chain_nul_characterization.go.txt and the exact action run linked below."
+file = "paper/manuscript.md"
+line = 96
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "SHA-256 algorithm digits in the digest description; the exact digest and positive control are in the pinned test source and evidence record."
+file = "paper/manuscript.md"
+line = 100
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "SHA-256 algorithm digits in the digest description; the exact digest and positive control are in the pinned test source and evidence record."
+file = "paper/manuscript.md"
+line = 100
+occurrence = 2
+
+[[numbers.allow]]
+value = "5.2"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 104
+occurrence = 1
+
+[[numbers.allow]]
+value = "1"
+reason = "The two manifest versions and source_ref positive control are defined in the pinned test at experiments/controls/serialization/manifest_version_characterization.go.txt."
+file = "paper/manuscript.md"
+line = 106
+occurrence = 1
+
+[[numbers.allow]]
+value = "2"
+reason = "The two manifest versions and source_ref positive control are defined in the pinned test at experiments/controls/serialization/manifest_version_characterization.go.txt."
+file = "paper/manuscript.md"
+line = 106
+occurrence = 1
+
+[[numbers.allow]]
+value = "5.3"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 112
+occurrence = 1
+
+[[numbers.allow]]
+value = "5.4"
+reason = "Numbered subsection label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 120
+occurrence = 1
+
+[[numbers.allow]]
+value = "49168934482"
+reason = "Exact GitHub Actions run and job identifiers; each is linked in the same manuscript sentence and independently read back from hosted run metadata."
+file = "paper/manuscript.md"
+line = 122
+occurrence = 1
+
+[[numbers.allow]]
+value = "49169179991"
+reason = "Exact GitHub Actions run and job identifiers; each is linked in the same manuscript sentence and independently read back from hosted run metadata."
+file = "paper/manuscript.md"
+line = 122
+occurrence = 1
+
+[[numbers.allow]]
+value = "49169365405"
+reason = "Exact GitHub Actions run identifiers; each is linked in the same manuscript sentence and independently read back from hosted run metadata."
+file = "paper/manuscript.md"
+line = 124
+occurrence = 1
+
+[[numbers.allow]]
+value = "49169365421"
+reason = "Exact GitHub Actions run identifiers; each is linked in the same manuscript sentence and independently read back from hosted run metadata."
+file = "paper/manuscript.md"
+line = 124
+occurrence = 1
+
+[[numbers.allow]]
+value = "49168819534"
+reason = "Exact cancelled GitHub Actions run identifier; the linked run is described as cancelled, not counted as a test result."
+file = "paper/manuscript.md"
+line = 126
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "Claim/evidence identifier and pinned evidence commit; the linked record is the committed test evidence at the exact revision shown."
+file = "paper/manuscript.md"
+line = 128
+occurrence = 1
+
+[[numbers.allow]]
+value = "001"
+reason = "Claim/evidence identifier and pinned evidence commit; the linked record is the committed test evidence at the exact revision shown."
+file = "paper/manuscript.md"
+line = 128
+occurrence = 1
+
+[[numbers.allow]]
+value = "5"
+reason = "The WP4 date, 17-package count and four-case matrix are tied to the committed E001 dossier, C002 claim, supplementary archive manifest, and the pinned harness REQUIRED/FULL lists at CIC_Relay c823610fde198107c350ee094e94859bb29671c7:scripts/wp4_verify_packages.py."
+file = "paper/manuscript.md"
+line = 132
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "The WP4 date, 17-package count and four-case matrix are tied to the committed E001 dossier, C002 claim, supplementary archive manifest, and the pinned harness REQUIRED/FULL lists at CIC_Relay c823610fde198107c350ee094e94859bb29671c7:scripts/wp4_verify_packages.py."
+file = "paper/manuscript.md"
+line = 132
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "Evidence identifier; the historical dossier retains the earlier as-of cutoff and UNKNOWN status. The later recovered archive is separately described in the versioned supplementary archive manifest."
+file = "paper/manuscript.md"
+line = 134
+occurrence = 1
+
+[[numbers.allow]]
+value = "6"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 136
+occurrence = 1
+
+[[numbers.allow]]
+value = "7"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 144
+occurrence = 1
+
+[[numbers.allow]]
+value = "04"
+reason = "Claim identifier; status remains proposed in the exact claim record at this source revision."
+file = "paper/manuscript.md"
+line = 150
+occurrence = 1
+
+[[numbers.allow]]
+value = "8"
+reason = "Numbered section label; structural document numbering, not an empirical quantity."
+file = "paper/manuscript.md"
+line = 152
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "The ZIP entry count, 606 internal hashes and artifact identifier are tied to the committed supplementary archive manifest and the retained ZIP; no member was executed."
+file = "paper/manuscript.md"
+line = 166
+occurrence = 1
+
+# Historical WP4 numeric statements are derived from the versioned summary result.
+
+[[numbers.derive]]
+value = "17"
+expr = "wp4.wp4.required_package_checks_passed"
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.derive]]
+value = "8,664,010"
+expr = "wp4.archive.zip_bytes"
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 1
+
+[[numbers.derive]]
+value = "607"
+expr = "wp4.archive.zip_entries"
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 1
+
+[[numbers.derive]]
+value = "606"
+expr = "wp4.archive.verified_files"
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 1
+
+[[numbers.derive]]
+value = "607"
+expr = "wp4.archive.zip_entries"
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 2
+
+[[numbers.derive]]
+value = "606"
+expr = "wp4.archive.verified_files"
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 2
+
+[[numbers.derive]]
+value = "17"
+expr = "wp4.wp4.required_package_checks_passed"
+file = "paper/manuscript.md"
+line = 132
+occurrence = 1
+
+[[numbers.derive]]
+value = "8,664,010"
+expr = "wp4.archive.zip_bytes"
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.derive]]
+value = "607"
+expr = "wp4.archive.zip_entries"
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.derive]]
+value = "606"
+expr = "wp4.archive.verified_files"
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.derive]]
+value = "607"
+expr = "wp4.archive.zip_entries"
+file = "paper/manuscript.md"
+line = 166
+occurrence = 1
+
+[[numbers.derive]]
+value = "606"
+expr = "wp4.archive.verified_files"
+file = "paper/manuscript.md"
+line = 166
+occurrence = 1
