@@ -11,6 +11,10 @@ experiments = "experiments"
 results = "results"
 report = ["README.md", "paper/manuscript.md"]
 
+[results]
+files = ["results/wp4-acceptance-summary.json"]
+instruments = ["tools/derive_wp4_summary.py"]
+
 [[numbers.allow]]
 value = "04"
 reason = "PDF page 1; byte-identical published English PDF from the verified CIR-04 Zenodo package, Document identity, manuscript version and date; source is this exact manuscript revision and the published package manifest."
@@ -439,13 +443,6 @@ line = 4
 occurrence = 1
 
 [[numbers.allow]]
-value = "17"
-reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
-file = "paper/manuscript-en.pdf"
-line = 4
-occurrence = 1
-
-[[numbers.allow]]
 value = "4.0"
 reason = "PDF page 4; byte-identical published English PDF from the verified CIR-04 Zenodo package, Numbered subsection label; structural document numbering, not an empirical quantity."
 file = "paper/manuscript-en.pdf"
@@ -502,46 +499,11 @@ line = 6
 occurrence = 1
 
 [[numbers.allow]]
-value = "8,664,010"
-reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript-en.pdf"
-line = 6
-occurrence = 1
-
-[[numbers.allow]]
-value = "607"
-reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript-en.pdf"
-line = 6
-occurrence = 1
-
-[[numbers.allow]]
-value = "606"
-reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript-en.pdf"
-line = 6
-occurrence = 1
-
-[[numbers.allow]]
 value = "256"
 reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
 file = "paper/manuscript-en.pdf"
 line = 6
 occurrence = 1
-
-[[numbers.allow]]
-value = "607"
-reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript-en.pdf"
-line = 6
-occurrence = 2
-
-[[numbers.allow]]
-value = "606"
-reason = "PDF page 6; byte-identical published English PDF from the verified CIR-04 Zenodo package, The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript-en.pdf"
-line = 6
-occurrence = 2
 
 [[numbers.allow]]
 value = "256"
@@ -908,13 +870,6 @@ line = 132
 occurrence = 1
 
 [[numbers.allow]]
-value = "17"
-reason = "The WP4 date, 17-package count and four-case matrix are tied to the committed E001 dossier, C002 claim, supplementary archive manifest, and the pinned harness REQUIRED/FULL lists at CIC_Relay c823610fde198107c350ee094e94859bb29671c7:scripts/wp4_verify_packages.py."
-file = "paper/manuscript.md"
-line = 132
-occurrence = 1
-
-[[numbers.allow]]
 value = "256"
 reason = "Evidence identifier; the historical dossier retains the earlier as-of cutoff and UNKNOWN status. The later recovered archive is separately described in the versioned supplementary archive manifest."
 file = "paper/manuscript.md"
@@ -950,50 +905,101 @@ line = 152
 occurrence = 1
 
 [[numbers.allow]]
+value = "256"
+reason = "The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.allow]]
+value = "256"
+reason = "The ZIP entry count, 606 internal hashes and artifact identifier are tied to the committed supplementary archive manifest and the retained ZIP; no member was executed."
+file = "paper/manuscript.md"
+line = 166
+occurrence = 1
+
+# Historical WP4 numeric statements are derived from the versioned summary result.
+
+[[numbers.derive]]
+value = "17"
+expr = "wp4.required_package_checks_passed"
+file = "paper/manuscript-en.pdf"
+line = 4
+occurrence = 1
+
+[[numbers.derive]]
 value = "8,664,010"
-reason = "The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript.md"
-line = 160
+expr = "archive.zip_bytes"
+file = "paper/manuscript-en.pdf"
+line = 6
 occurrence = 1
 
-[[numbers.allow]]
+[[numbers.derive]]
 value = "607"
-reason = "The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript.md"
-line = 160
+expr = "archive.zip_entries"
+file = "paper/manuscript-en.pdf"
+line = 6
 occurrence = 1
 
-[[numbers.allow]]
+[[numbers.derive]]
 value = "606"
-reason = "The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript.md"
-line = 160
+expr = "archive.verified_files"
+file = "paper/manuscript-en.pdf"
+line = 6
 occurrence = 1
 
-[[numbers.allow]]
-value = "256"
-reason = "The ZIP byte count, entry count, 606 checksum records and artifact identifier are tied to the committed supplementary archive manifest; local verification recomputed outer digest 8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a and 606 internal hashes from the retained ZIP without executing members."
-file = "paper/manuscript.md"
-line = 160
-occurrence = 1
-
-[[numbers.allow]]
+[[numbers.derive]]
 value = "607"
-reason = "The ZIP entry count, 606 internal hashes and artifact identifier are tied to the committed supplementary archive manifest and the retained ZIP; no member was executed."
+expr = "archive.zip_entries"
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 2
+
+[[numbers.derive]]
+value = "606"
+expr = "archive.verified_files"
+file = "paper/manuscript-en.pdf"
+line = 6
+occurrence = 2
+
+[[numbers.derive]]
+value = "17"
+expr = "wp4.required_package_checks_passed"
+file = "paper/manuscript.md"
+line = 132
+occurrence = 1
+
+[[numbers.derive]]
+value = "8,664,010"
+expr = "archive.zip_bytes"
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.derive]]
+value = "607"
+expr = "archive.zip_entries"
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.derive]]
+value = "606"
+expr = "archive.verified_files"
+file = "paper/manuscript.md"
+line = 160
+occurrence = 1
+
+[[numbers.derive]]
+value = "607"
+expr = "archive.zip_entries"
 file = "paper/manuscript.md"
 line = 166
 occurrence = 1
 
-[[numbers.allow]]
+[[numbers.derive]]
 value = "606"
-reason = "The ZIP entry count, 606 internal hashes and artifact identifier are tied to the committed supplementary archive manifest and the retained ZIP; no member was executed."
-file = "paper/manuscript.md"
-line = 166
-occurrence = 1
-
-[[numbers.allow]]
-value = "256"
-reason = "The ZIP entry count, 606 internal hashes and artifact identifier are tied to the committed supplementary archive manifest and the retained ZIP; no member was executed."
+expr = "archive.verified_files"
 file = "paper/manuscript.md"
 line = 166
 occurrence = 1
