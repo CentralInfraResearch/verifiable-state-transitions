@@ -78,8 +78,13 @@ def main() -> int:
 
     print(json.dumps({
         "wp4": {
+            "required_package_checks": required,
             "required_package_checks_passed": passed,
+            "accepted_packages": accepted,
+            "expected_refusals": refused,
             "full_acceptance_packages": reported["full_acceptance_packages"],
+            "schema_families": reported["schema_families"],
+            "verdict_classes": reported["verdict_classes"],
         },
         "archive": {
             "zip_bytes": archive["bytes"],

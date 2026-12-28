@@ -52,7 +52,20 @@ def main() -> int:
         ):
             result = run(positive, *check)
             require(result.returncode == 0, f"positive control {check} must pass", result.stdout)
+        summary = json.loads((positive / "results/wp4.json").read_text(encoding="utf-8"))
+        wp4 = summary["wp4"]
+        require(
+            wp4["required_package_checks"] == 17
+            and wp4["required_package_checks_passed"] == 17
+            and wp4["accepted_packages"] == 15
+            and wp4["expected_refusals"] == 2
+            and wp4["full_acceptance_packages"] == 4
+            and wp4["schema_families"] == 2
+            and wp4["verdict_classes"] == 2,
+            "positive result must distinguish successful checks from verdict totals",
+        )
         print("PASS positive: all, results --inputs, results --rerun")
+        print("PASS summary semantics: 17 checks; 15 accepted; 2 expected refusals; 4 full-acceptance packages")
 
         # K1: a manuscript number changes, while the result record is untouched.
         k1 = clone(base / "k1")
