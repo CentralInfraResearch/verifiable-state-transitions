@@ -1,9 +1,11 @@
 cff-version: 1.2.0
-message: "Cite a specific archived release when available; this repository is a draft."
-title: "Verifiable Semantic State Transitions"
+message: "Please cite the archived CIR-04 v0.13 publication."
+title: "Verifiable Semantic State Transitions: Claims, Trust Boundaries, and Pinned-Source Characterization"
 authors:
   - family-names: "Sinkó"
     given-names: "Gábor Zoltán"
-version: "0.1.0-draft"
+version: "0.13"
+doi: "10.5281/zenodo.25687641"
+url: "https://doi.org/10.5281/zenodo.25687641"
 license: CC-BY-4.0
 repository-code: "https://github.com/CentralInfraResearch/verifiable-state-transitions"

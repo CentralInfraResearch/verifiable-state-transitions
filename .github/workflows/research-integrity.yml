@@ -99,3 +99,43 @@ jobs:
             --output "$RUNNER_TEMP/snapshot-readback/research-snapshot.json" \
             --timeout-seconds 30 \
             --poll-interval-seconds 1
+  osaudit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact proposed revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: topic
+          persist-credentials: false
+      - name: Check out osaudit at the reviewed source revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ASSERT-KTH/osaudit
+          ref: ac0540e1ff5a99da78ba43d07156118ab266ad7a
+          path: osaudit-source
+          persist-credentials: false
+      - name: Set up Python 3.13
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - name: Run pinned osaudit against the manuscript and published PDF
+        working-directory: topic
+        env:
+          PYTHONPATH: ${{ github.workspace }}/osaudit-source
+          TOPIC_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$TOPIC_SHA"
+          test "$(git -C "$GITHUB_WORKSPACE/osaudit-source" rev-parse HEAD)" = "ac0540e1ff5a99da78ba43d07156118ab266ad7a"
+          sha256sum --check paper/manuscript-en.pdf.sha256
+          python -m osaudit --version
+          python -m osaudit all
+          python -m osaudit numbers
+          python -m osaudit quotes
+          python -m osaudit results
+          python -m osaudit results --inputs
+          python -m osaudit results --rerun
+          python -m osaudit study
+          python -m osaudit schema
+          python -m osaudit coverage --json > "$RUNNER_TEMP/osaudit-coverage.json"
