@@ -16,8 +16,13 @@
   "workflow_run_id": 47512320321
  },
  "wp4": {
+  "accepted_packages": 15,
+  "expected_refusals": 2,
   "full_acceptance_packages": 4,
-  "required_package_checks_passed": 17
+  "required_package_checks": 17,
+  "required_package_checks_passed": 17,
+  "schema_families": 2,
+  "verdict_classes": 2
  },
  "provenance": {
   "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
@@ -38,8 +43,8 @@
     "sha256": "69f014a53ef89376b908eecd4574e82aa025f43edcfe5ae66f99aa827e9cdb3e"
    }
   ],
-  "commit": "cc4e54ffce1149d715fe47fac7b809f01ec2d47b",
-  "now": "2026-12-28T21:06:40+00:00",
+  "commit": "834fb5530a806166b684617b6d3f8c41d9bf57e0",
+  "now": "2026-12-28T21:19:15+00:00",
   "osaudit": "0.9.0"
  }
 }
