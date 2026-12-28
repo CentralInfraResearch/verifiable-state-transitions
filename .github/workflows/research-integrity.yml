@@ -147,10 +147,14 @@ jobs:
       - name: Capture osaudit coverage even when an audit check fails
         if: always()
         working-directory: topic
+        env:
+          PYTHONPATH: ${{ github.workspace }}/osaudit-source
         run: python -m osaudit coverage --json > "$RUNNER_TEMP/osaudit-coverage.json"
       - name: Capture the exact audit runtime versions
         if: always()
         working-directory: topic
+        env:
+          PYTHONPATH: ${{ github.workspace }}/osaudit-source
         run: |
           {
             printf 'topic_sha=%s\n' "$(git rev-parse HEAD)"
