@@ -1,6 +1,6 @@
 # Historical WP4 numeric summary
 
-`wp4-acceptance-summary.json` is a deterministic projection of the committed
+`wp4.json` is a deterministic projection of the committed
 supplementary archive manifest and the proposed C002 claim record. It records
 the historical reported summary and its source digests. It is not a rerun of
 the WP4 acceptance experiment. The raw ZIP and its members are not included

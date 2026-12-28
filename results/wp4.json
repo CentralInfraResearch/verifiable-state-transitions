@@ -1,0 +1,45 @@
+{
+ "archive": {
+  "verified_files": 606,
+  "zip_bytes": 8664010,
+  "zip_entries": 607
+ },
+ "record_kind": "historical_reported_summary_not_experiment_rerun",
+ "source": {
+  "archive_id": "CIR-04-WP4-ACCEPTANCE-001",
+  "archive_sha256": "8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a",
+  "artifact_id": 15929551250,
+  "claim_sha256": "69f014a53ef89376b908eecd4574e82aa025f43edcfe5ae66f99aa827e9cdb3e",
+  "harness_commit": "c823610fde198107c350ee094e94859bb29671c7",
+  "harness_sha256": "b657b64905d86c2421e493cc67e23e73dd44549fecbf92cf0a179e1c24996348",
+  "verification_member_sha256": "3426ee700aca21ad59288528896287e01a45122bf1a8458088599e0b5d358d78",
+  "workflow_run_id": 47512320321
+ },
+ "wp4": {
+  "full_acceptance_packages": 4,
+  "required_package_checks_passed": 17
+ },
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "tools/derive_wp4_summary.py",
+   "paper/supplementary/CIR-04-WP4-acceptance-archive-manifest.json",
+   "claims/CIR-04-C002.json"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "paper/supplementary/CIR-04-WP4-acceptance-archive-manifest.json",
+    "sha256": "ec21c0104011a00ce972f6c4f9925b6a81b6c22ad99a40943b04ef4e997d2800"
+   },
+   {
+    "path": "claims/CIR-04-C002.json",
+    "sha256": "69f014a53ef89376b908eecd4574e82aa025f43edcfe5ae66f99aa827e9cdb3e"
+   }
+  ],
+  "commit": "cc4e54ffce1149d715fe47fac7b809f01ec2d47b",
+  "now": "2026-12-28T21:06:40+00:00",
+  "osaudit": "0.9.0"
+ }
+}

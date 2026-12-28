@@ -126,7 +126,7 @@ def main() -> int:
 
         # K7: the actual declared result is changed; positive control above verifies its baseline.
         k7 = clone(base / "k7")
-        result_path = k7 / "results/wp4-acceptance-summary.json"
+        result_path = k7 / "results/wp4.json"
         result_doc = json.loads(result_path.read_text(encoding="utf-8"))
         result_doc["wp4"]["required_package_checks_passed"] = 16
         result_path.write_text(json.dumps(result_doc, indent=1) + "\n", encoding="utf-8")

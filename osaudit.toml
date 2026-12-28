@@ -12,7 +12,7 @@ results = "results"
 report = ["README.md", "paper/manuscript.md"]
 
 [results]
-files = ["results/wp4-acceptance-summary.json"]
+files = ["results/wp4.json"]
 instruments = ["tools/derive_wp4_summary.py"]
 
 [[numbers.allow]]
@@ -922,84 +922,84 @@ occurrence = 1
 
 [[numbers.derive]]
 value = "17"
-expr = "wp4.required_package_checks_passed"
+expr = "wp4.wp4.required_package_checks_passed"
 file = "paper/manuscript-en.pdf"
 line = 4
 occurrence = 1
 
 [[numbers.derive]]
 value = "8,664,010"
-expr = "archive.zip_bytes"
+expr = "wp4.archive.zip_bytes"
 file = "paper/manuscript-en.pdf"
 line = 6
 occurrence = 1
 
 [[numbers.derive]]
 value = "607"
-expr = "archive.zip_entries"
+expr = "wp4.archive.zip_entries"
 file = "paper/manuscript-en.pdf"
 line = 6
 occurrence = 1
 
 [[numbers.derive]]
 value = "606"
-expr = "archive.verified_files"
+expr = "wp4.archive.verified_files"
 file = "paper/manuscript-en.pdf"
 line = 6
 occurrence = 1
 
 [[numbers.derive]]
 value = "607"
-expr = "archive.zip_entries"
+expr = "wp4.archive.zip_entries"
 file = "paper/manuscript-en.pdf"
 line = 6
 occurrence = 2
 
 [[numbers.derive]]
 value = "606"
-expr = "archive.verified_files"
+expr = "wp4.archive.verified_files"
 file = "paper/manuscript-en.pdf"
 line = 6
 occurrence = 2
 
 [[numbers.derive]]
 value = "17"
-expr = "wp4.required_package_checks_passed"
+expr = "wp4.wp4.required_package_checks_passed"
 file = "paper/manuscript.md"
 line = 132
 occurrence = 1
 
 [[numbers.derive]]
 value = "8,664,010"
-expr = "archive.zip_bytes"
+expr = "wp4.archive.zip_bytes"
 file = "paper/manuscript.md"
 line = 160
 occurrence = 1
 
 [[numbers.derive]]
 value = "607"
-expr = "archive.zip_entries"
+expr = "wp4.archive.zip_entries"
 file = "paper/manuscript.md"
 line = 160
 occurrence = 1
 
 [[numbers.derive]]
 value = "606"
-expr = "archive.verified_files"
+expr = "wp4.archive.verified_files"
 file = "paper/manuscript.md"
 line = 160
 occurrence = 1
 
 [[numbers.derive]]
 value = "607"
-expr = "archive.zip_entries"
+expr = "wp4.archive.zip_entries"
 file = "paper/manuscript.md"
 line = 166
 occurrence = 1
 
 [[numbers.derive]]
 value = "606"
-expr = "archive.verified_files"
+expr = "wp4.archive.verified_files"
 file = "paper/manuscript.md"
 line = 166
 occurrence = 1
